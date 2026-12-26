@@ -3,22 +3,35 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-  <meta name="theme-color" content="#5b5cf6">
+  <meta name="theme-color" content="#f4f0ff">
   <title>UstaYosh — tezkor mikrovazifalar</title>
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Baloo+2:wght@600;700;800&family=Nunito:wght@400;600;700;800;900&display=swap" rel="stylesheet">
   <link rel="stylesheet" href="styles.css">
   <script src="https://telegram.org/js/telegram-web-app.js"></script>
 </head>
 <body>
+  <svg xmlns="http://www.w3.org/2000/svg" width="0" height="0" style="position:absolute" aria-hidden="true">
+    <symbol id="usta" viewBox="0 0 120 120">
+      <circle cx="60" cy="68" r="42" fill="#ffd9c2"/>
+      <path d="M22 52c0-24 17-40 38-40s38 16 38 40Z" fill="#ffc93c"/>
+      <path d="M50 14h20v36H50z" fill="#ffdf7e"/>
+      <rect x="12" y="47" width="96" height="12" rx="6" fill="#f5a900"/>
+      <ellipse cx="44" cy="76" rx="5.5" ry="7" fill="#2b2350"/>
+      <ellipse cx="76" cy="76" rx="5.5" ry="7" fill="#2b2350"/>
+      <circle cx="46" cy="73" r="2" fill="#fff"/>
+      <circle cx="78" cy="73" r="2" fill="#fff"/>
+      <ellipse cx="33" cy="87" rx="7" ry="4.5" fill="#ff7eb6" opacity=".65"/>
+      <ellipse cx="87" cy="87" rx="7" ry="4.5" fill="#ff7eb6" opacity=".65"/>
+      <path d="M50 88q10 11 20 0" fill="none" stroke="#2b2350" stroke-width="4" stroke-linecap="round"/>
+    </symbol>
+  </svg>
   <div id="login" class="login hidden">
     <div class="login-glow g1"></div>
     <div class="login-glow g2"></div>
     <div class="login-wrap">
-      <div class="logo-tile">
-        <svg viewBox="0 0 24 24" fill="none"><path d="M13 2 4.5 13.5H11L10 22l8.5-11.5H12L13 2Z" fill="currentColor"/></svg>
-      </div>
+      <div class="logo-tile"><svg role="img" aria-label="UstaYosh"><use href="#usta"/></svg></div>
       <h1 class="login-title">UstaYosh</h1>
       <p class="lead">16–30 yoshlar uchun tezkor mikrovazifalar va ko'nikma almashish.</p>
       <ul class="features">
@@ -47,7 +60,7 @@
   <div id="app" class="app hidden">
     <header class="topbar">
       <div class="brand">
-        <span class="brand-mark"><svg viewBox="0 0 24 24" fill="none"><path d="M13 2 4.5 13.5H11L10 22l8.5-11.5H12L13 2Z" fill="currentColor"/></svg></span>
+        <span class="brand-mark"><svg aria-hidden="true"><use href="#usta"/></svg></span>
         <span class="brand-name">Usta<em>Yosh</em></span>
       </div>
       <div class="wallet-chip" id="walletChip">0 so'm</div>
@@ -56,8 +69,11 @@
     <main class="content">
       <section id="tab-feed" class="tab active">
         <div class="feed-hero">
-          <p class="hello" id="feedHello">Salom!</p>
-          <h2>Bugun nima ish qilamiz?</h2>
+          <div class="bubble">
+            <p class="hello" id="feedHello">Salom!</p>
+            <h2>Bugun nima ish qilamiz?</h2>
+          </div>
+          <svg class="buddy" aria-hidden="true"><use href="#usta"/></svg>
         </div>
         <div class="segmented" id="kindSeg">
           <button data-kind="" class="active">Hammasi</button>

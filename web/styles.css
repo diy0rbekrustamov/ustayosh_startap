@@ -1,27 +1,31 @@
 * { box-sizing: border-box; margin: 0; padding: 0; }
 
 :root {
-  --bg: #f3f4fb;
+  --bg: #f4f0ff;
   --card: #ffffff;
-  --ink: #101532;
-  --text: #1c2340;
-  --muted: #6b7390;
-  --line: #e7e9f5;
-  --brand: #5b5cf6;
-  --brand-2: #8b5cf6;
-  --brand-soft: #eceeff;
-  --grad: linear-gradient(135deg, #5b5cf6 0%, #7c5cf8 50%, #a855f7 100%);
-  --green: #0b9d6c;
-  --green-soft: #e4f7ee;
-  --amber: #b96a08;
-  --amber-soft: #fff2dc;
-  --red: #e0454b;
-  --red-soft: #fdeaea;
+  --ink: #2b2350;
+  --text: #362e5c;
+  --muted: #6f678f;
+  --line: #ebe5fb;
+  --brand: #6c4cf1;
+  --brand-deep: #4c2fc4;
+  --brand-soft: #efeaff;
+  --pink: #ff7eb6;
+  --sun: #ffc93c;
+  --mint: #2fcb96;
+  --grad: linear-gradient(135deg, #7b5cfa, #6c4cf1);
+  --green: #087a55;
+  --green-soft: #defaee;
+  --amber: #955400;
+  --amber-soft: #fff1cc;
+  --red: #c92f52;
+  --red-soft: #ffe7ee;
   --purple: #7c3aed;
   --purple-soft: #f0e9ff;
-  --radius: 22px;
-  --shadow: 0 12px 32px -18px rgba(28, 32, 90, 0.35), 0 2px 6px rgba(28, 32, 90, 0.04);
-  --font: "Manrope", -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+  --radius: 26px;
+  --shadow: 0 5px 0 #e4dcfa, 0 14px 30px -20px rgba(76, 47, 196, 0.35);
+  --font: "Nunito", -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Arial, sans-serif;
+  --display: "Baloo 2", "Nunito", sans-serif;
 }
 
 html, body { height: 100%; }
@@ -32,11 +36,9 @@ body {
   font-size: 15px;
   line-height: 1.45;
   -webkit-font-smoothing: antialiased;
-  background:
-    radial-gradient(900px 400px at 10% -10%, rgba(124, 92, 248, 0.16), transparent 60%),
-    radial-gradient(700px 360px at 110% 0%, rgba(168, 85, 247, 0.12), transparent 60%),
-    var(--bg);
-  background-attachment: fixed;
+  -webkit-tap-highlight-color: transparent;
+  /* mayda nuqtali "daftar" foni */
+  background: radial-gradient(#ddd3fb 1.3px, transparent 1.6px) 0 0 / 22px 22px, var(--bg);
 }
 
 .hidden { display: none !important; }
@@ -663,3 +665,136 @@ input[type="number"] { -moz-appearance: textfield; }
 }
 .toast.show { opacity: 1; transform: translate(-50%, 0); }
 .toast.error { background: var(--red); }
+
+/* ====================================================================
+   Shirin mavzu: yuqoridagi asosiy joylashuv ustiga bezak qatlami
+   ==================================================================== */
+
+h1, h2, h3, .brand-name, .price, .stats b, .avatar, .ref-code, .sub { font-family: var(--display); }
+:focus-visible { outline: 3px solid var(--pink); outline-offset: 2px; }
+
+/* ---------- Kirish ---------- */
+.login { color: var(--ink); background: radial-gradient(#d5c9fa 1.4px, transparent 1.7px) 0 0 / 22px 22px, linear-gradient(180deg, #e9e1ff, #fdeff7); overflow-x: hidden; overflow-y: auto; }
+.login-wrap { margin: auto; }
+.login-glow { filter: none; opacity: 1; }
+.login-glow.g1 { width: 190px; height: 190px; background: #ffe08a; top: -80px; left: -60px; }
+.login-glow.g2 { width: 240px; height: 240px; background: #ffc3dd; bottom: -110px; right: -90px; }
+.logo-tile { width: 116px; height: 116px; border-radius: 50%; background: #fff; box-shadow: 0 8px 0 #d8ccfb; margin-bottom: 12px; animation: hop 0.9s cubic-bezier(0.3, 1.6, 0.5, 1) both; }
+.logo-tile svg { width: 100px; height: 100px; }
+@keyframes hop { from { transform: translateY(24px) scale(0.7); opacity: 0; } to { transform: none; opacity: 1; } }
+.login-title { font-size: 42px; line-height: 1.15; letter-spacing: -0.01em; margin-bottom: 2px; }
+.lead { color: var(--muted); font-weight: 600; }
+.features { grid-template-columns: repeat(3, 1fr); gap: 8px; }
+.features li { flex-direction: column; text-align: center; gap: 7px; padding: 12px 7px; background: #fff; border: none; border-radius: 22px; box-shadow: var(--shadow); backdrop-filter: none; }
+.features li b { font-size: 14px; font-weight: 900; }
+.features li span:not(.f-ico) { font-size: 11.5px; color: var(--muted); }
+.f-ico { border-radius: 50%; }
+.f-ico.paid { background: var(--green-soft); color: var(--green); }
+.f-ico.swap { background: var(--amber-soft); color: var(--amber); }
+.f-ico.trust { background: #ffe4f0; color: #c2286b; }
+.login-form { background: #fff; border: none; border-radius: 30px; box-shadow: var(--shadow); backdrop-filter: none; }
+.login-form label { color: var(--muted); }
+.login-form input { background: #f8f6ff; border-color: var(--line); color: var(--text); }
+.login-form input:focus { background: #fff; border-color: var(--brand); }
+.login-form input::placeholder { color: #8d86ab; }
+.login-form .hint { color: var(--muted); }
+
+/* ---------- Maydonlar va tugmalar ---------- */
+label { font-weight: 800; font-size: 13px; }
+input, textarea, select { border: 2px solid var(--line); border-radius: 18px; }
+input::placeholder, textarea::placeholder { color: #8d86ab; }
+.btn { font-weight: 900; border-radius: 999px; }
+.btn.primary { background: var(--grad); box-shadow: 0 5px 0 var(--brand-deep); margin-bottom: 5px; }
+.btn.primary:active { transform: translateY(4px); box-shadow: 0 1px 0 var(--brand-deep); }
+.btn.ghost { border: 2px solid var(--line); box-shadow: 0 4px 0 var(--line); }
+.btn.small { border-radius: 999px; }
+
+/* ---------- Yuqori qism ---------- */
+.topbar { background: rgba(244, 240, 255, 0.88); border-bottom: none; }
+.brand-mark { width: 42px; height: 42px; border-radius: 50%; background: #fff; box-shadow: 0 3px 0 #d8ccfb; }
+.brand-mark svg { width: 36px; height: 36px; }
+.brand-name { font-size: 21px; }
+.brand-name em { color: var(--brand); }
+.wallet-chip { border: none; box-shadow: 0 3px 0 #d8ccfb; font-weight: 900; }
+.wallet-chip .dot { width: 14px; height: 14px; background: var(--sun); box-shadow: inset 0 0 0 3px #f5a900; }
+
+.feed-hero { display: flex; align-items: center; gap: 12px; margin: 2px 0 18px; }
+.bubble { position: relative; flex: 1; min-width: 0; background: #fff; border-radius: var(--radius); padding: 14px 16px; box-shadow: var(--shadow); }
+.bubble::after { content: ""; position: absolute; right: -8px; top: 50%; width: 18px; height: 18px; margin-top: -9px; background: #fff; border-radius: 4px; transform: rotate(45deg); }
+.feed-hero .hello { font-size: 13.5px; font-weight: 900; }
+.feed-hero h2 { font-size: 22px; line-height: 1.15; letter-spacing: 0; }
+.buddy { width: 82px; height: 82px; flex-shrink: 0; animation: hop 0.8s cubic-bezier(0.3, 1.6, 0.5, 1) both; }
+
+.page-title { font-size: 27px; letter-spacing: 0; }
+.page-sub { font-weight: 600; }
+
+/* ---------- Tanlagichlar va qidiruv ---------- */
+.segmented { background: #e6defc; border-radius: 999px; }
+.segmented button { border-radius: 999px; font-weight: 800; }
+.segmented button.active { box-shadow: 0 3px 0 #cdbef8; }
+.search { border-radius: 999px; box-shadow: 0 3px 0 #e4dcfa; }
+.filters select { border-radius: 999px; box-shadow: 0 3px 0 #e4dcfa; font-weight: 800; }
+
+/* ---------- Kartochkalar ---------- */
+.list { gap: 16px; margin-bottom: 8px; }
+.card, .panel, .form-card { border: none; box-shadow: var(--shadow); }
+.card.task:hover { transform: translateY(-2px); }
+.card.task:active { transform: translateY(3px); box-shadow: 0 2px 0 #e4dcfa; }
+.card h3 { font-size: 18px; letter-spacing: 0; }
+.badge, .pill { font-weight: 900; padding: 5px 11px; }
+.badge.paid { background: var(--green-soft); color: var(--green); }
+.price { font-size: 23px; letter-spacing: 0; color: var(--green); background: var(--green-soft); border-radius: 999px; padding: 2px 16px 0; }
+.swap-offer { border-radius: 18px; font-weight: 800; }
+.card-foot { border-top: 2px dashed var(--line); }
+.mini-avatar { border-radius: 50%; background: #ffe4f0; color: #b01f60; width: 34px; height: 34px; }
+.card-top .date, .owner-meta span, .info-grid span { color: #827a9f; }
+.empty { background: #fff; border: 2px dashed #cdbef8; font-weight: 700; }
+.empty::before { content: ""; display: block; width: 64px; height: 64px; margin: 0 auto 10px; background: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Ccircle cx='32' cy='32' r='30' fill='%23efeaff'/%3E%3Ccircle cx='23' cy='29' r='4' fill='%232b2350'/%3E%3Ccircle cx='41' cy='29' r='4' fill='%232b2350'/%3E%3Cellipse cx='16' cy='39' rx='5' ry='3' fill='%23ff7eb6'/%3E%3Cellipse cx='48' cy='39' rx='5' ry='3' fill='%23ff7eb6'/%3E%3Cpath d='M26 40q6 6 12 0' fill='none' stroke='%232b2350' stroke-width='3' stroke-linecap='round'/%3E%3C/svg%3E") center / contain no-repeat; }
+
+/* ---------- Pastki menyu ---------- */
+.tabbar { border: none; border-radius: 999px; background: #fff; box-shadow: 0 5px 0 #d8ccfb, 0 18px 36px -14px rgba(76, 47, 196, 0.4); }
+.tabbar button { border-radius: 999px; font-size: 11px; font-weight: 900; color: #7f779d; }
+.tabbar button.active { color: var(--brand); background: var(--brand-soft); box-shadow: none; }
+.tabbar button.active svg { animation: wiggle 0.4s ease; fill: rgba(255, 126, 182, 0.35); }
+@keyframes wiggle { 30% { transform: rotate(-12deg) scale(1.15); } 65% { transform: rotate(8deg); } }
+
+/* ---------- Oyna (sheet) ---------- */
+.sheet-backdrop { background: rgba(43, 35, 80, 0.5); }
+.sheet { border-radius: 36px 36px 0 0; }
+.sheet-close { background: var(--brand-soft); color: var(--brand); }
+.info-grid div, .worker-line { background: #f6f3ff; border-radius: 18px; }
+.response { border-radius: 20px; }
+
+/* ---------- Profil ---------- */
+.hero { background: radial-gradient(rgba(255,255,255,0.16) 1.4px, transparent 1.7px) 0 0 / 18px 18px, #6c4cf1; border-radius: 30px; box-shadow: 0 6px 0 var(--brand-deep); margin-bottom: 20px; }
+.hero::after { display: none; }
+.avatar { border-radius: 50%; background: var(--sun); color: var(--ink); border: 4px solid #fff; width: 66px; height: 66px; box-shadow: none; font-size: 24px; }
+.profile-head h2 { font-size: 23px; }
+.profile-head p { color: #eee9ff; }
+.stats div { background: #fff; border: none; color: var(--ink); border-radius: 20px; }
+.stats span { color: var(--muted); font-weight: 800; }
+.panel { margin-bottom: 16px; }
+.panel h3 { font-size: 17px; }
+.pro-panel { background: linear-gradient(135deg, #fff3c4, #ffe3ef); }
+.pro-panel b { color: var(--ink); font-family: var(--display); font-size: 17px; }
+.pro-panel .hint { color: #66506f; }
+.pro-panel .btn.primary { box-shadow: 0 5px 0 var(--brand-deep); }
+.topup-row .btn { box-shadow: 0 3px 0 #b7ecd6; color: var(--green); }
+.ref-code { background: var(--brand-soft); border: 2px dashed #b7a3f7; border-radius: 20px; }
+.toast { background: var(--ink); border-radius: 999px; bottom: calc(100px + env(safe-area-inset-bottom)); width: max-content; }
+.toast.error { background: var(--red); }
+
+/* ---------- Kichik telefon va keng ekran ---------- */
+@media (max-width: 350px) {
+  .buddy { width: 60px; height: 60px; }
+  .feed-hero h2 { font-size: 19px; }
+}
+@media (min-width: 860px) {
+  .content { max-width: 960px; }
+  .list { grid-template-columns: 1fr 1fr; align-items: start; }
+  .list > .empty { grid-column: 1 / -1; }
+  #tab-new, #tab-profile { max-width: 600px; margin: 0 auto; }
+}
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after { animation: none !important; transition: none !important; }
+}
