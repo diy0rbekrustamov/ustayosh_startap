@@ -5,6 +5,7 @@ Mini App havolasi .env dagi WEBAPP_URL dan olinadi (HTTPS bo'lishi kerak).
 """
 from telegram import InlineKeyboardButton, InlineKeyboardMarkup, Update, WebAppInfo
 from telegram.ext import Application, CommandHandler, ContextTypes, MessageHandler, filters
+import requests
 
 from ustayosh import config, service
 from ustayosh.db import db, init_db
@@ -106,10 +107,28 @@ async def on_text(update: Update, context: ContextTypes.DEFAULT_TYPE) -> None:
     )
 
 
+def setup_menu_button() -> None:
+    """Chat menyusidagi tugmani Mini App qilib o'rnatadi (Telegramdagi «Menu» tugmasi)."""
+    url = config.WEBAPP_URL.rstrip("/") + "/"
+    if not url.startswith("https://"):
+        return
+    try:
+        r = requests.post(
+            f"https://api.telegram.org/bot{config.BOT_TOKEN}/setChatMenuButton",
+            json={"menu_button": {"type": "web_app", "text": "UstaYosh", "web_app": {"url": url}}},
+            timeout=10,
+        )
+        if r.ok:
+            print("Mini App menyu tugmasi yangilandi:", url)
+    except Exception as exc:  # tarmoq yo'q bo'lsa ham bot ishlayveradi
+        print("Menyu tugmasini yangilab bo'lmadi:", exc)
+
+
 def main() -> None:
     if not config.BOT_TOKEN:
         raise SystemExit("BOT_TOKEN topilmadi. .env fayliga BOT_TOKEN=... qo'ying.")
     init_db()
+    setup_menu_button()
     app = Application.builder().token(config.BOT_TOKEN).build()
     app.add_handler(CommandHandler("start", cmd_start))
     app.add_handler(CommandHandler("help", cmd_help))

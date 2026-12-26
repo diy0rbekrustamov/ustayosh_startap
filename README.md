@@ -53,15 +53,15 @@ Brauzerda ochish: `http://127.0.0.1:8000` → ism kiritib **demo rejimda** kiris
 ## Telegram Mini App qilish
 
 1. [@BotFather](https://t.me/BotFather) → `/newbot` → tokenni `.env` dagi `BOT_TOKEN` ga yozing.
-2. Internetdagi HTTPS manzil kerak. Eng osoni — ngrok:
-   ```bash
-   ngrok http 8000
-   ```
-   Chiqqan `https://...ngrok-free.app` manzilni `.env` dagi `WEBAPP_URL` ga yozing.
-3. `python run_server.py` va `python bot.py` ni qayta ishga tushiring.
-4. Telegramda botga `/start` yuboring → «🚀 UstaYosh'ni ochish» tugmasi chiqadi. Tugma Mini App'ni ochadi.
+2. Internetdagi HTTPS manzil kerak. `start_tunnel.bat` faylini bosing (Cloudflare tunnel, hisob kerak emas).
+   Chiqqan `https://...trycloudflare.com` manzilni `.env` dagi `WEBAPP_URL` ga yozing.
+   (ngrok ham bo'ladi, lekin bepul ngrok Telegram ichida «You are about to visit» ogohlantirish sahifasini ko'rsatadi — shuning uchun Cloudflare tunnel tavsiya qilinadi.)
+3. `start_server.bat` va `start_bot.bat` ni qayta ishga tushiring. Bot ishga tushganda Telegram menyu tugmasini (Menu) avtomatik Mini App qilib o'rnatadi.
+4. Telegramda botga `/start` yuboring → «🚀 UstaYosh'ni ochish» tugmasi chiqadi. Tugma yoki chatdagi Menu tugmasi Mini App'ni ochadi.
 5. Mini App ichida foydalanuvchi Telegram `initData` orqali avtomatik kiradi — server imzoni `BOT_TOKEN` bilan tekshiradi (`ustayosh/auth.py`). Ism so'ralmaydi.
 6. `BOT_USERNAME` ni `.env` ga yozsangiz, profilda referal havolasi `t.me/BOT?start=KOD` ko'rinadi.
+
+> Cloudflare tunnel bepul va vaqtinchalik: har ishga tushganda manzil o'zgaradi. Manzil o'zgarsa, `.env` dagi `WEBAPP_URL` ni yangilab, server va botni qayta ishga tushiring.
 
 ## Qanday ishlaydi
 
