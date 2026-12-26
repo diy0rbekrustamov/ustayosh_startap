@@ -1,0 +1,106 @@
+<!doctype html>
+<html lang="uz">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <title>UstaYosh — tezkor mikrovazifalar</title>
+  <link rel="stylesheet" href="styles.css">
+  <script src="https://telegram.org/js/telegram-web-app.js"></script>
+</head>
+<body>
+  <div id="login" class="login hidden">
+    <div class="login-card">
+      <div class="logo">⚡</div>
+      <h1>UstaYosh</h1>
+      <p class="lead">16–30 yoshlar uchun tezkor mikrovazifalar va ko'nikma almashish.</p>
+      <ul class="features">
+        <li>💼 <b>Ish bor</b> — pul evaziga kichik vazifalar</li>
+        <li>🔄 <b>Almashuv</b> — bilim evaziga bilim</li>
+        <li>⭐ Reyting, portfel va escrow to'lov</li>
+      </ul>
+      <label for="loginName">Ismingiz</label>
+      <input id="loginName" placeholder="Masalan: Aziz" maxlength="60" autocomplete="off">
+      <button id="loginBtn" class="btn primary wide">Kirish</button>
+      <p class="hint">Telegram Mini App ichida avtomatik kirasiz. Veb kirish — demo rejim.</p>
+    </div>
+  </div>
+
+  <div id="app" class="app hidden">
+    <header class="topbar">
+      <div class="brand">⚡ UstaYosh</div>
+      <div class="wallet-chip" id="walletChip">0 so'm</div>
+    </header>
+
+    <main class="content">
+      <section id="tab-feed" class="tab active">
+        <div class="segmented" id="kindSeg">
+          <button data-kind="" class="active">Hammasi</button>
+          <button data-kind="paid">Ish bor</button>
+          <button data-kind="swap">Almashuv</button>
+        </div>
+        <div class="filters">
+          <select id="fRegion"></select>
+          <select id="fCategory"></select>
+        </div>
+        <input id="fSearch" class="search" placeholder="🔍 Qidirish: SMM, tarjima, montaj...">
+        <div id="feedList" class="list"></div>
+      </section>
+
+      <section id="tab-new" class="tab">
+        <h2 class="page-title">Yangi e'lon</h2>
+        <div class="segmented" id="tKindSeg">
+          <button id="tKindPaid" class="active">💼 Ish bor</button>
+          <button id="tKindSwap">🔄 Almashuv</button>
+        </div>
+        <label>Sarlavha</label>
+        <input id="tTitle" maxlength="100" placeholder="Masalan: 5 ta postga matn yozish">
+        <label>Tavsif</label>
+        <textarea id="tDesc" rows="4" maxlength="2000" placeholder="Vazifa, muddat va talablar"></textarea>
+        <div class="row2">
+          <div><label>Yo'nalish</label><select id="tCategory"></select></div>
+          <div><label>Hudud</label><select id="tRegion"></select></div>
+        </div>
+        <div id="paidFields">
+          <label>Byudjet (so'm)</label>
+          <input id="tBudget" type="number" min="5000" step="1000" placeholder="50000">
+          <p class="hint" id="escrowHint">Mablag' escrowga band qilinadi.</p>
+        </div>
+        <div id="swapFields" class="hidden">
+          <label>Evaziga nimani taklif qilasiz?</label>
+          <input id="tSwap" maxlength="500" placeholder="Masalan: Python asoslari (8 dars)">
+        </div>
+        <button class="btn primary wide" onclick="App.createTask()">E'lonni joylash</button>
+      </section>
+
+      <section id="tab-my" class="tab">
+        <h2 class="page-title">Mening e'lonlarim</h2>
+        <div id="myPosted" class="list"></div>
+        <h2 class="page-title">Bajarayotgan ishlarim</h2>
+        <div id="myWorking" class="list"></div>
+      </section>
+
+      <section id="tab-profile" class="tab">
+        <div id="profileRoot"></div>
+      </section>
+    </main>
+
+    <nav class="tabbar">
+      <button data-tab="feed" class="active"><span>🏠</span>Lenta</button>
+      <button data-tab="new"><span>➕</span>E'lon</button>
+      <button data-tab="my"><span>📋</span>Mening</button>
+      <button data-tab="profile"><span>👤</span>Profil</button>
+    </nav>
+  </div>
+
+  <div id="sheetRoot" class="sheet-root">
+    <div class="sheet-backdrop" id="sheetBackdrop"></div>
+    <div class="sheet">
+      <button class="sheet-close" id="sheetClose">✕</button>
+      <div id="sheetBody" class="sheet-body"></div>
+    </div>
+  </div>
+
+  <div id="toast" class="toast"></div>
+  <script src="app.js"></script>
+</body>
+</html>

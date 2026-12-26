@@ -1,0 +1,10 @@
+.env
+__pycache__/
+*.pyc
+ustayosh.db
+ustayosh.db-wal
+ustayosh.db-shm
+.freebuff/
+.cloud-attachments/
+.venv/
+venv/
