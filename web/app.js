@@ -176,7 +176,10 @@ async function enterApp() {
 }
 
 function updateWalletChip() {
-  if (state.me) $("#walletChip").textContent = "💰 " + moneyShort(state.me.balance) + " so'm";
+  if (!state.me) return;
+  $("#walletChip").innerHTML = `<span class="dot"></span>${esc(moneyShort(state.me.balance))} so'm`;
+  const hello = $("#feedHello");
+  if (hello) hello.textContent = "Salom, " + String(state.me.full_name || "").trim().split(/\s+/)[0] + " 👋";
 }
 
 async function loadMe() {
@@ -211,15 +214,18 @@ function taskCard(t) {
     ? `<div class="price">${moneyShort(t.budget)}</div>`
     : `<div class="swap-offer">Evaziga: ${esc(t.swap_offer)}</div>`;
   const worker = t.worker_name ? ` · 👷 ${esc(t.worker_name)}` : "";
-  const respCount = t.response_count ? ` · 📨 ${t.response_count} taklif` : "";
+  const respCount = t.response_count ? `<span class="resp-count">📨 ${t.response_count} taklif</span>` : "";
   return `<article class="card task" data-id="${t.id}">
     <div class="card-top">${kindBadge(t)}${t.boosted ? '<span class="badge pro">PRO</span>' : ""}${statusPill}<span class="date">${dateFmt(t.created_at)}</span></div>
     <h3>${esc(t.title)}</h3>
     <p class="desc">${esc(t.description)}</p>
-    ${price}
+    <div class="card-price-row">${price}${respCount}</div>
     <div class="card-foot">
-      <span>👤 ${esc(t.owner.full_name)} · ${starsText(t.owner.rating)}</span>
-      <span>${esc(t.category)} · ${esc(t.region)}${respCount}${worker}</span>
+      <div class="owner">
+        <span class="mini-avatar">${esc(initials(t.owner.full_name))}</span>
+        <span class="owner-meta"><b>${esc(t.owner.full_name)}</b><span>${starsText(t.owner.rating)}</span></span>
+      </div>
+      <span class="meta">${esc(t.category)} · ${esc(t.region)}${worker}</span>
     </div>
   </article>`;
 }
@@ -364,17 +370,19 @@ async function loadProfile() {
       .map(r => `<option ${r === u.region ? "selected" : ""}>${esc(r)}</option>`).join("");
 
     $("#profileRoot").innerHTML = `
-      <div class="profile-head">
-        <div class="avatar">${esc(initials(u.full_name))}</div>
-        <div class="grow">
-          <h2>${esc(u.full_name)}</h2>
-          <p>${u.username ? "@" + esc(u.username) + " · " : ""}${esc(u.region)} ${u.pro ? '<span class="badge pro">PRO</span>' : ""}</p>
+      <div class="hero">
+        <div class="profile-head">
+          <div class="avatar">${esc(initials(u.full_name))}</div>
+          <div class="grow">
+            <h2>${esc(u.full_name)}</h2>
+            <p>${u.username ? "@" + esc(u.username) + " · " : ""}${esc(u.region)} ${u.pro ? '<span class="badge pro">PRO</span>' : ""}</p>
+          </div>
         </div>
-      </div>
-      <div class="stats">
-        <div><b>${u.rating ? Number(u.rating).toFixed(1) : "—"}</b><span>Reyting (${u.rating_count})</span></div>
-        <div><b>${u.completed_count}</b><span>Bajarilgan ish</span></div>
-        <div><b>${moneyShort(u.balance)}</b><span>Hamyon, so'm</span></div>
+        <div class="stats">
+          <div><b>${u.rating ? Number(u.rating).toFixed(1) : "—"}</b><span>Reyting (${u.rating_count})</span></div>
+          <div><b>${u.completed_count}</b><span>Bajarilgan ish</span></div>
+          <div><b>${moneyShort(u.balance)}</b><span>Hamyon, so'm</span></div>
+        </div>
       </div>
       ${u.bio || u.skills ? `<div class="panel"><p>${esc(u.bio)}</p>${u.skills ? `<p class="skills">🛠 ${esc(u.skills)}</p>` : ""}</div>` : ""}
       <div class="panel pro-panel">
