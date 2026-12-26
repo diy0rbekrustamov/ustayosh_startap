@@ -23,23 +23,27 @@
 
 ## Ishga tushirish
 
-Kerak: Python 3.10+ (bu kompyuterda `python.exe` shu manzilda:
-`C:\Users\user\AppData\Local\Python\pythoncore-3.15-64\python.exe`).
+Kerak: Python 3.10+.
+
+> Muhim: bu kompyuterda cmd'da `python` buyrug'i ishlamaydi (Windows do'konini ochadi).
+> Shuning uchun `start_server.bat` va `start_bot.bat` fayllarini ikki marta bosing — ular to'g'ri Python'ni o'zi topadi.
+> Qo'lda ishga tushirish uchun: `%LOCALAPPDATA%\Python\bin\python.exe run_server.py`
 
 ```bash
 # 1. Kutubxonalar (bu kompyuterda allaqachon bor)
 pip install -r requirements.txt
 
-# 2. Sozlamalar
-cp .env.example .env      # keyin .env ni to'ldiring: BOT_TOKEN, WEBAPP_URL, SECRET_KEY
+# 2. Sozlamalar: .env.example dan .env nusxa oling va .env ni to'ldiring
+#    BOT_TOKEN, WEBAPP_URL, SECRET_KEY, BOT_USERNAME
+#    Token faqat .env faylida turishi kerak — .env.example ni tahrirlamang.
 
 # 3. Demo ma'lumot (ixtiyoriy): aziz, dilnoza, sardor hisoblari va 5 ta e'lon
 python seed.py
 
-# 4. Veb-serverni ishga tushirish
+# 4. Veb-serverni ishga tushirish (yoki start_server.bat ni bosing)
 python run_server.py      # http://127.0.0.1:8000
 
-# 5. Botni boshqa oynada ishga tushirish
+# 5. Botni boshqa oynada ishga tushirish (yoki start_bot.bat ni bosing)
 python bot.py
 ```
 
