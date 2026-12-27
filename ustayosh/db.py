@@ -1,4 +1,4 @@
-"""SQLite baza ulanishi va sxemasi."""
+"""Baza ulanishi va sxemasi: lokalda SQLite, Cloudflare Workers'da D1."""
 import sqlite3
 from contextlib import contextmanager
 
@@ -86,8 +86,75 @@ def connect() -> sqlite3.Connection:
     return conn
 
 
+# ------------------------------------------------------------ Cloudflare D1
+
+def _worker_env():
+    """Worker ichida bo'lsak workers environ qaytaradi; lokalda None."""
+    try:
+        from flask import has_request_context, request
+    except Exception:
+        return None
+    if has_request_context():
+        return request.environ.get("workers.env")
+    return None
+
+
+def _py(value):
+    """JS obyektini oddiy Python obyektiga aylantiradi."""
+    return value.to_py() if hasattr(value, "to_py") else value
+
+
+class _D1Cursor:
+    def __init__(self, rows=None, lastrowid=None):
+        self._rows = rows or []
+        self.lastrowid = lastrowid
+
+    def fetchone(self):
+        return self._rows[0] if self._rows else None
+
+    def fetchall(self):
+        return self._rows
+
+
+class D1Conn:
+    """sqlite3.Connection ga o'xshash D1 o'ramasi (service.py kodi o'zgarmaydi)."""
+
+    def __init__(self, d1):
+        self._db = d1
+
+    def execute(self, sql, params=()):
+        from pyodide.ffi import run_sync
+
+        stmt = self._db.prepare(sql)
+        if params:
+            stmt = stmt.bind(*params)
+        head = sql.lstrip().split(None, 1)[0].upper()
+        if head in ("SELECT", "WITH", "PRAGMA"):
+            res = run_sync(stmt.all())
+            rows = [_py(r) for r in res.results]
+            return _D1Cursor(rows=rows)
+        res = run_sync(stmt.run())
+        meta = _py(res.meta)
+        return _D1Cursor(lastrowid=meta.get("last_row_id"))
+
+    def executescript(self, script):
+        from pyodide.ffi import run_sync
+
+        run_sync(self._db.exec(script))
+
+    def commit(self):
+        pass
+
+    def rollback(self):
+        pass
+
+
 @contextmanager
 def db():
+    env = _worker_env()
+    if env is not None:
+        yield D1Conn(env.DB)
+        return
     conn = connect()
     try:
         yield conn

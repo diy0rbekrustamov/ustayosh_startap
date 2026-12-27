@@ -9,7 +9,24 @@ app = Flask(__name__, static_folder=str(config.BASE_DIR / "web"), static_url_pat
 app.json.ensure_ascii = False
 app.config["MAX_CONTENT_LENGTH"] = 1_000_000
 
-init_db()
+_WORKER_ATTRS = ("BOT_TOKEN", "BOT_USERNAME", "WEBAPP_URL", "SECRET_KEY", "WEBHOOK_SECRET")
+
+
+@app.before_request
+def _apply_worker_env():
+    """Cloudflare Workers'da sozlamalarni env bindinglardan oladi."""
+    env = request.environ.get("workers.env")
+    if env is None:
+        return
+    for attr in _WORKER_ATTRS:
+        value = getattr(env, attr, None)
+        if value:
+            setattr(config, attr, str(value))
+
+
+from .tg_bot import register_webhook  # noqa: E402
+
+register_webhook(app)
 
 
 def api_error(message: str, status: int = 400):
@@ -201,6 +218,7 @@ def post_cancel(task_id: int):
 
 
 def main() -> None:
+    init_db()
     print(f"UstaYosh server: http://127.0.0.1:{config.PORT}")
     app.run(host="127.0.0.1", port=config.PORT, debug=False, threaded=True)
 

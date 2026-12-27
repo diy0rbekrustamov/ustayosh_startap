@@ -31,7 +31,7 @@ Kerak: Python 3.10+.
 
 ```bash
 # 1. Kutubxonalar (bu kompyuterda allaqachon bor)
-pip install -r requirements.txt
+pip install -r requirements-local.txt
 
 # 2. Sozlamalar: .env.example dan .env nusxa oling va .env ni to'ldiring
 #    BOT_TOKEN, WEBAPP_URL, SECRET_KEY, BOT_USERNAME
@@ -61,7 +61,39 @@ Brauzerda ochish: `http://127.0.0.1:8000` → ism kiritib **demo rejimda** kiris
 5. Mini App ichida foydalanuvchi Telegram `initData` orqali avtomatik kiradi — server imzoni `BOT_TOKEN` bilan tekshiradi (`ustayosh/auth.py`). Ism so'ralmaydi.
 6. `BOT_USERNAME` ni `.env` ga yozsangiz, profilda referal havolasi `t.me/BOT?start=KOD` ko'rinadi.
 
-> Cloudflare tunnel bepul va vaqtinchalik: har ishga tushganda manzil o'zgaradi. Manzil o'zgarsa, `.env` dagi `WEBAPP_URL` ni yangilab, server va botni qayta ishga tushiring.
+> Cloudflare tunnel bepul va vaqtinchalik: har ishga tushganda manzil o'zgaradi. Doimiy manzil uchun pastdagi «Cloudflare Workers'ga deploy» bo'limiga qarang.
+
+## Cloudflare Workers'ga deploy (doimiy manzil)
+
+Hozirgi ishlayotgan nusxa: **https://ustayosh.dierbekrustamov040.workers.dev**
+(Cloudflare Workers + D1 baza, bot webhook orqali ishlaydi — kompyuter yoniq turishi shart emas).
+
+Kerak: Node.js, `uv` (https://docs.astral.sh/uv/) va Cloudflare akkaunti.
+
+```bash
+npm install                              # wrangler
+npx wrangler login                       # brauzerda «Authorize» bosing
+npx wrangler d1 create ustayosh-db       # chiqqan database_id ni wrangler.jsonc ga yozing
+npx wrangler d1 execute ustayosh-db --remote --file=db/schema.sql
+npx wrangler d1 execute ustayosh-db --remote --file=db/seed.sql    # ixtiyoriy demo ma'lumot
+npx wrangler secret put BOT_TOKEN        # qiymatni stdin orqali bering
+npx wrangler secret put SECRET_KEY
+uv run pywrangler deploy                 # https://ustayosh.<subdomen>.workers.dev
+```
+
+Keyin `wrangler.jsonc` dagi `vars.WEBAPP_URL` ni o'z manzilingizga yozib, yana `uv run pywrangler deploy` qiling.
+So'ng Telegram webhook va menyu tugmasini bir marta o'rnating:
+
+```bash
+curl "https://api.telegram.org/bot<BOT_TOKEN>/setWebhook" -H "Content-Type: application/json" \
+  -d '{"url":"https://ustayosh.<subdomen>.workers.dev/telegram/webhook","secret_token":"<WEBHOOK_SECRET>","allowed_updates":["message"]}'
+curl "https://api.telegram.org/bot<BOT_TOKEN>/setChatMenuButton" -H "Content-Type: application/json" \
+  -d '{"menu_button":{"type":"web_app","text":"UstaYosh","web_app":{"url":"https://ustayosh.<subdomen>.workers.dev/"}}}'
+```
+
+> Webhook o'rnatilgandan keyin lokal `bot.py` ni ishga tushirmang: Telegram bitta botga yo webhook, yo polling — ikkalasini birga qabul qilmaydi.
+> `Web App` manzili `workers.dev` bo'lgani uchun tunnel (`start_tunnel.bat`) endi kerak emas.
+> D1 dagi ma'lumotni lokal bazadan yangilash: `python tools/export_d1.py` → `db/seed.sql` ni yana `wrangler d1 execute ... --file=db/seed.sql` bilan yuboring.
 
 ## Qanday ishlaydi
 
@@ -84,17 +116,25 @@ Brauzerda ochish: `http://127.0.0.1:8000` → ism kiritib **demo rejimda** kiris
 ## Fayllar
 
 ```
-bot.py                  Telegram bot (buyruqlar, Mini App tugmasi, xabarlar)
-run_server.py           Flask serverni ishga tushirish
-seed.py                 Demo ma'lumotlar
-requirements.txt        Kutubxonalar
+bot.py                  Telegram bot (lokal long polling; Cloudflare'da webhook ishlatiladi)
+run_server.py           Flask serverni ishga tushirish (lokal)
+seed.py                 Demo ma'lumotlar (lokal SQLite)
+worker.py               Cloudflare Workers kirish nuqtasi (Flask + D1)
+wrangler.jsonc          Workers, D1 va statik fayllar sozlamasi
+pyproject.toml          Worker uchun kutubxonalar (uv)
+package.json            wrangler (deploy vositasi)
+requirements-local.txt  Lokal ishga tushirish uchun kutubxonalar
 .env.example            Sozlamalar namunasi
+db/schema.sql           D1 jadvallari
+db/seed.sql             Lokal bazadan olingan demo ma'lumot (D1 uchun)
+tools/export_d1.py      Lokal SQLite → D1 SQL fayllarini yasash
 ustayosh/
-  config.py             .env o'qish, narxlar, komissiya
-  db.py                 SQLite sxemasi (users, tasks, responses, reviews, transactions)
+  config.py             .env / Worker env o'qish, narxlar, komissiya
+  db.py                 SQLite sxemasi va D1 adapteri (users, tasks, responses, reviews, transactions)
   auth.py               Token va Telegram initData tekshiruvi
   service.py            Biznes logika: escrow, reyting, PRO, referal
   server.py             REST API + web fayllar
+  tg_bot.py             Telegram bot webhook (Workers uchun)
 web/
   index.html            Mini App tuzilishi
   styles.css            Dizayn

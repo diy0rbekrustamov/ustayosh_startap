@@ -14,16 +14,26 @@ class AuthError(Exception):
     pass
 
 
-_serializer = URLSafeTimedSerializer(config.SECRET_KEY, salt="ustayosh")
+_serializer = None
+_serializer_key = None
+
+
+def _ser() -> URLSafeTimedSerializer:
+    """SECRET_KEY o'zgarsa (masalan, Worker muhitida) serializerni qayta yaratadi."""
+    global _serializer, _serializer_key
+    if _serializer is None or _serializer_key != config.SECRET_KEY:
+        _serializer = URLSafeTimedSerializer(config.SECRET_KEY, salt="ustayosh")
+        _serializer_key = config.SECRET_KEY
+    return _serializer
 
 
 def make_token(user_id: int) -> str:
-    return _serializer.dumps({"uid": user_id})
+    return _ser().dumps({"uid": user_id})
 
 
 def read_token(token: str) -> int:
     try:
-        data = _serializer.loads(token, max_age=60 * 60 * 24 * 30)
+        data = _ser().loads(token, max_age=60 * 60 * 24 * 30)
     except (BadSignature, SignatureExpired):
         raise AuthError("Sessiya eskirgan. Qayta kiring.")
     return int(data["uid"])

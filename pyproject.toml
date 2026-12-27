@@ -1,0 +1,17 @@
+[project]
+name = "ustayosh"
+version = "0.1.0"
+description = "UstaYosh — Telegram Mini App va bot (Cloudflare Workers + D1)"
+requires-python = ">=3.13"
+dependencies = [
+    "flask",
+    "itsdangerous",
+    "requests",
+    "workers-runtime-sdk>=1.8.2",
+]
+
+[dependency-groups]
+dev = [
+    "workers-py",
+    "workers-runtime-sdk",
+]

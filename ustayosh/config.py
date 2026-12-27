@@ -24,6 +24,7 @@ BOT_USERNAME = os.environ.get("BOT_USERNAME", "").strip()
 # Mini App uchun HTTPS manzil (masalan ngrok yoki domen).
 WEBAPP_URL = os.environ.get("WEBAPP_URL", "http://127.0.0.1:8000").rstrip("/")
 SECRET_KEY = os.environ.get("SECRET_KEY", "dev-secret-buni-almashtiring")
+WEBHOOK_SECRET = os.environ.get("WEBHOOK_SECRET", "").strip()
 DB_PATH = os.environ.get("DB_PATH", str(BASE_DIR / "ustayosh.db"))
 try:
     PORT = int(os.environ.get("PORT", "8000"))
