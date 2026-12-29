@@ -100,6 +100,20 @@ def auth_demo():
         return jsonify({"token": auth.make_token(row["id"]), "user": service.user_dict(row)})
 
 
+@app.post("/api/auth/register")
+def auth_register():
+    with db() as conn:
+        row = service.register(conn, _json())
+        return jsonify({"token": auth.make_token(row["id"]), "user": service.user_dict(row)})
+
+
+@app.post("/api/auth/login")
+def auth_login():
+    with db() as conn:
+        row = service.login_email(conn, _json())
+        return jsonify({"token": auth.make_token(row["id"]), "user": service.user_dict(row)})
+
+
 # -------------------------------------------------------------------- profil
 
 @app.get("/api/me")
@@ -139,9 +153,9 @@ def post_pro():
 
 @app.get("/api/users/<int:user_id>")
 def get_user(user_id: int):
-    current_uid()
+    uid = current_uid()
     with db() as conn:
-        return jsonify(service.profile(conn, user_id))
+        return jsonify(service.profile(conn, user_id, uid))
 
 
 # ------------------------------------------------------------------ e'lonlar
@@ -156,6 +170,7 @@ def get_tasks():
             region=args.get("region") or None,
             category=args.get("category") or None,
             q=(args.get("q") or "").strip() or None,
+            sort=args.get("sort") or "newest",
         )
     return jsonify({"tasks": tasks})
 
@@ -178,14 +193,44 @@ def get_my_tasks():
 def get_task(task_id: int):
     uid = current_uid()
     with db() as conn:
-        return jsonify(service.task_detail(conn, uid, task_id))
+        return jsonify(service.task_detail(conn, uid, task_id, track_view=True))
 
 
 @app.post("/api/tasks/<int:task_id>/respond")
 def post_respond(task_id: int):
     uid = current_uid()
+    data = _json()
     with db() as conn:
-        return jsonify(service.respond(conn, uid, task_id, _json().get("message")))
+        return jsonify(service.respond(conn, uid, task_id, data.get("message"),
+                                       data.get("proposed_price")))
+
+
+@app.post("/api/tasks/<int:task_id>/close")
+def post_close(task_id: int):
+    uid = current_uid()
+    with db() as conn:
+        return jsonify(service.close_task(conn, uid, task_id))
+
+
+@app.post("/api/responses/<int:response_id>/withdraw")
+def post_withdraw(response_id: int):
+    uid = current_uid()
+    with db() as conn:
+        return jsonify(service.withdraw_response(conn, uid, response_id))
+
+
+@app.post("/api/responses/<int:response_id>/reject")
+def post_reject(response_id: int):
+    uid = current_uid()
+    with db() as conn:
+        return jsonify(service.reject_response(conn, uid, response_id))
+
+
+@app.post("/api/responses/<int:response_id>/accept")
+def post_accept(response_id: int):
+    uid = current_uid()
+    with db() as conn:
+        return jsonify(service.accept_response(conn, uid, response_id))
 
 
 @app.post("/api/tasks/<int:task_id>/assign")
@@ -215,6 +260,110 @@ def post_cancel(task_id: int):
     uid = current_uid()
     with db() as conn:
         return jsonify(service.cancel(conn, uid, task_id))
+
+
+# ---------------------------------------------------------------- buyurtmalar
+
+@app.get("/api/my-applications")
+def get_my_applications():
+    uid = current_uid()
+    with db() as conn:
+        return jsonify({"applications": service.my_applications(conn, uid)})
+
+
+@app.get("/api/orders")
+def get_orders():
+    uid = current_uid()
+    with db() as conn:
+        return jsonify({"orders": service.my_orders(conn, uid)})
+
+
+@app.get("/api/orders/<int:order_id>")
+def get_order(order_id: int):
+    uid = current_uid()
+    with db() as conn:
+        return jsonify(service.order_view(conn, uid, order_id))
+
+
+@app.post("/api/orders/<int:order_id>/submit")
+def post_order_submit(order_id: int):
+    uid = current_uid()
+    with db() as conn:
+        return jsonify(service.order_submit(conn, uid, order_id, _json().get("note", "")))
+
+
+@app.post("/api/orders/<int:order_id>/confirm")
+def post_order_confirm(order_id: int):
+    uid = current_uid()
+    with db() as conn:
+        return jsonify(service.order_confirm(conn, uid, order_id, _json().get("note", "")))
+
+
+@app.post("/api/orders/<int:order_id>/dispute")
+def post_order_dispute(order_id: int):
+    uid = current_uid()
+    with db() as conn:
+        return jsonify(service.order_dispute(conn, uid, order_id, _json().get("note", "")))
+
+
+@app.post("/api/orders/<int:order_id>/refund")
+def post_order_refund(order_id: int):
+    uid = current_uid()
+    with db() as conn:
+        return jsonify(service.order_refund(conn, uid, order_id, _json().get("note", "")))
+
+
+@app.post("/api/orders/<int:order_id>/review")
+def post_order_review(order_id: int):
+    uid = current_uid()
+    data = _json()
+    with db() as conn:
+        return jsonify(service.create_review(conn, uid, order_id, data.get("rating"),
+                                             data.get("comment", "")))
+
+
+# --------------------------------------------------------------------- admin
+
+@app.get("/api/admin/overview")
+def admin_overview():
+    uid = current_uid()
+    with db() as conn:
+        return jsonify(service.admin_overview(conn, uid))
+
+
+@app.post("/api/admin/users/<int:user_id>/role")
+def admin_user_role(user_id: int):
+    uid = current_uid()
+    with db() as conn:
+        return jsonify(service.admin_set_role(conn, uid, user_id, _json().get("role")))
+
+
+@app.post("/api/admin/users/<int:user_id>/pro")
+def admin_user_pro(user_id: int):
+    uid = current_uid()
+    with db() as conn:
+        return jsonify(service.admin_set_pro(conn, uid, user_id, bool(_json().get("grant"))))
+
+
+@app.post("/api/admin/listings/<int:task_id>/hide")
+def admin_listing_hide(task_id: int):
+    uid = current_uid()
+    with db() as conn:
+        return jsonify(service.admin_set_hidden(conn, uid, task_id, bool(_json().get("hidden"))))
+
+
+@app.post("/api/admin/orders/<int:order_id>/release")
+def admin_order_release(order_id: int):
+    uid = current_uid()
+    with db() as conn:
+        return jsonify(service.admin_release_order(conn, uid, order_id))
+
+
+@app.post("/api/admin/orders/<int:order_id>/refund")
+def admin_order_refund(order_id: int):
+    uid = current_uid()
+    with db() as conn:
+        return jsonify(service.admin_refund_order(conn, uid, order_id))
 
 
 def main() -> None:

@@ -1,5 +1,5 @@
 <!doctype html>
-<html lang="uz" data-theme="warm">
+<html lang="uz" data-theme="system">
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
@@ -41,10 +41,38 @@
           </li>
         </ul>
         <div class="login-form">
-          <label class="label" for="loginName">Ismingiz</label>
-          <input class="field" id="loginName" placeholder="Masalan: Aziza Karimova" maxlength="60" autocomplete="off">
-          <button id="loginBtn" class="btn btn-primary btn-lg btn-block">Kirish</button>
-          <p class="hint center">Telegram Mini App ichida avtomatik kirasiz. Veb kirish — demo rejim.</p>
+          <div class="segmented auth-seg" id="authSeg" style="--tab-count:2">
+            <span class="segmented-indicator" aria-hidden="true"></span>
+            <button type="button" class="segmented-tab active" data-auth="login" aria-pressed="true">Kirish</button>
+            <button type="button" class="segmented-tab" data-auth="register" aria-pressed="false">Ro'yxatdan o'tish</button>
+          </div>
+
+          <div id="loginForm">
+            <label class="label" for="loginEmail">Email</label>
+            <input class="field" id="loginEmail" type="email" placeholder="siz@misol.uz" autocomplete="email">
+            <label class="label" for="loginPassword">Parol</label>
+            <input class="field" id="loginPassword" type="password" placeholder="Kamida 8 belgi" autocomplete="current-password">
+            <button id="loginBtn" class="btn btn-primary btn-lg btn-block">Kirish</button>
+          </div>
+
+          <div id="registerForm" class="hidden">
+            <label class="label" for="loginName">Ism va familiya</label>
+            <input class="field" id="loginName" placeholder="Masalan: Aziza Karimova" maxlength="60" autocomplete="name">
+            <label class="label" for="loginEmailReg">Email</label>
+            <input class="field" id="loginEmailReg" type="email" placeholder="siz@misol.uz" autocomplete="email">
+            <label class="label" for="loginPasswordReg">Parol</label>
+            <input class="field" id="loginPasswordReg" type="password" placeholder="Kamida 8 belgi" autocomplete="new-password">
+            <label class="label" for="loginRegion">Hudud</label>
+            <select class="field" id="loginRegion"></select>
+            <button id="registerBtn" class="btn btn-primary btn-lg btn-block">Hisob yaratish</button>
+          </div>
+
+          <div class="auth-demo">
+            <button id="loginDemoBtn" class="btn btn-secondary btn-sm" type="button">Demo sifatida kirish</button>
+            <button id="loginAdminBtn" class="btn btn-secondary btn-sm" type="button">Admin sifatida kirish</button>
+          </div>
+          <p class="hint center">Demo: jasur@ustayosh.uz · admin@ustayosh.uz · parol: demo1234</p>
+          <p class="hint center">Telegram Mini App ichida avtomatik kirasiz.</p>
         </div>
       </div>
     </div>
@@ -61,9 +89,38 @@
           <span class="brand-name">Usta<em>Yosh</em></span>
         </a>
         <div class="header-actions">
+          <div class="menu-root">
+            <button type="button" class="icon-btn" id="notifBtn" aria-label="Bildirishnomalar" aria-haspopup="dialog" aria-expanded="false">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M10.268 21a2 2 0 0 0 3.464 0"/><path d="M3.262 15.326A1 1 0 0 0 4 17h16a1 1 0 0 0 .74-1.673C19.41 13.956 18 12.499 18 8A6 6 0 0 0 6 8c0 4.499-1.411 5.956-2.738 7.326"/></svg>
+              <span class="notif-dot" aria-hidden="true"></span>
+            </button>
+            <div class="menu-panel notif-panel hidden" id="notifPanel" role="dialog" aria-label="Bildirishnomalar">
+              <p class="menu-title">Bildirishnomalar</p>
+              <div id="notifList"></div>
+            </div>
+          </div>
           <div class="glass-pill wallet-chip" id="walletChip">
             <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M19 7V4a1 1 0 0 0-1-1H5a2 2 0 0 0 0 4h15a1 1 0 0 1 1 1v4h-3a2 2 0 0 0 0 4h3a1 1 0 0 0 1-1v-2a1 1 0 0 0-1-1"/><path d="M3 5v14a2 2 0 0 0 2 2h15a1 1 0 0 0 1-1v-4"/></svg>
             <span>0 so'm</span>
+          </div>
+          <div class="menu-root">
+            <button type="button" class="icon-btn" id="menuBtn" aria-label="Akkaunt va sozlamalar" aria-haspopup="menu" aria-expanded="false">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="8" r="5"/><path d="M20 21a8 8 0 0 0-16 0"/></svg>
+            </button>
+            <div class="menu-panel hidden" id="menuPanel" role="menu">
+              <p class="menu-title" id="menuUser">Akkaunt</p>
+              <button type="button" class="menu-item hidden" id="menuAdmin" role="menuitem">Admin panel</button>
+              <button type="button" class="menu-item" id="menuProfile" role="menuitem">Profil</button>
+              <div class="menu-sep"></div>
+              <p class="menu-label">Mavzu</p>
+              <div class="menu-opts" id="themeOpts">
+                <button type="button" data-theme-opt="system">Tizim</button>
+                <button type="button" data-theme-opt="warm">Iliq</button>
+                <button type="button" data-theme-opt="dark">Tungi</button>
+              </div>
+              <div class="menu-sep"></div>
+              <button type="button" class="menu-item danger" id="menuLogout" role="menuitem">Chiqish</button>
+            </div>
           </div>
         </div>
       </div>
@@ -175,7 +232,7 @@
               <p class="eyebrow">Lenta</p>
               <h2 id="feed-title" class="display feed-title">Siz uchun ishlar</h2>
             </div>
-            <div class="segmented" id="kindSeg" role="group" aria-label="E'lon turi">
+            <div class="segmented" id="kindSeg" role="group" aria-label="E'lon turi" style="--tab-count:3">
               <span class="segmented-indicator" aria-hidden="true"></span>
               <button type="button" data-kind="" class="segmented-tab active" aria-pressed="true">Barchasi</button>
               <button type="button" data-kind="paid" class="segmented-tab" aria-pressed="false">Ish bor</button>
@@ -190,6 +247,15 @@
             <div class="filter-select">
               <select id="fRegion" class="field field-sm" aria-label="Hudud"></select>
             </div>
+            <div class="filter-select">
+              <select id="fSort" class="field field-sm" aria-label="Saralash">
+                <option value="newest">Eng yangi</option>
+                <option value="price_asc">Narx: avval arzon</option>
+                <option value="price_desc">Narx: avval qimmat</option>
+                <option value="rating">Reyting bo'yicha</option>
+              </select>
+            </div>
+            <button type="button" class="chip-toggle" id="savedOnlyBtn" aria-pressed="false">Saqlanganlar <span id="savedCount">0</span></button>
             <p id="feedCount" class="feed-count" aria-live="polite"></p>
           </div>
 
@@ -248,7 +314,7 @@
 
             <div class="form-row">
               <label class="label" for="tTitle">Sarlavha</label>
-              <input class="field" id="tTitle" maxlength="100" placeholder="Masalan: Kafe uchun 5 ta Instagram post matni">
+              <input class="field" id="tTitle" maxlength="120" placeholder="Masalan: Kafe uchun 5 ta Instagram post matni">
             </div>
 
             <div class="form-row">
@@ -276,9 +342,23 @@
               <p class="hint" id="escrowHint">Mablag' escrowga band qilinadi.</p>
             </div>
 
-            <div id="swapFields" class="form-row hidden">
-              <label class="label" for="tSwap">Evaziga nimani taklif qilasiz?</label>
-              <input class="field" id="tSwap" maxlength="500" placeholder="Masalan: Python asoslari (8 dars)">
+            <div id="swapFields" class="hidden">
+              <div class="form-row">
+                <label class="label" for="tOfferedInput">Siz taklif qiladigan ko'nikmalar</label>
+                <div class="skill-add">
+                  <input class="field" id="tOfferedInput" maxlength="60" placeholder="Masalan: Python asoslari">
+                  <button type="button" class="btn btn-secondary btn-sm" id="tAddOffered">Qo'shish</button>
+                </div>
+                <div class="skill-chips" id="tOfferedList"></div>
+              </div>
+              <div class="form-row">
+                <label class="label" for="tWantedInput">Siz so'raydigan ko'nikmalar</label>
+                <div class="skill-add">
+                  <input class="field" id="tWantedInput" maxlength="60" placeholder="Masalan: English speaking">
+                  <button type="button" class="btn btn-secondary btn-sm" id="tAddWanted">Qo'shish</button>
+                </div>
+                <div class="skill-chips" id="tWantedList"></div>
+              </div>
               <p class="hint">Almashuvda pul ishtirok etmaydi — faqat ko'nikma almashinadi.</p>
             </div>
 
@@ -292,15 +372,23 @@
         <div class="wrap page-wrap">
           <p class="eyebrow">Boshqaruv paneli</p>
           <h2 class="display page-title">Mening ishlarim</h2>
-          <p class="page-sub">E'lonlaringiz, arizalar va bajarayotgan ishlaringiz bir joyda.</p>
+          <p class="page-sub">Buyurtmalar, arizalar va escrow holatini bir joyda kuzatib boring.</p>
 
-          <div class="my-section">
-            <h3 class="section-title">E'lonlarim</h3>
+          <div class="segmented my-seg" id="mySeg" role="tablist" aria-label="Bo'limlar" style="--tab-count:3">
+            <span class="segmented-indicator" aria-hidden="true"></span>
+            <button type="button" class="segmented-tab active" data-my="orders" aria-pressed="true">Buyurtmalar <span class="seg-count" id="ordersCount"></span></button>
+            <button type="button" class="segmented-tab" data-my="listings" aria-pressed="false">E'lonlarim <span class="seg-count" id="listingsCount"></span></button>
+            <button type="button" class="segmented-tab" data-my="applications" aria-pressed="false">Arizalarim <span class="seg-count" id="applicationsCount"></span></button>
+          </div>
+
+          <div id="myOrdersPanel" class="my-section">
+            <div id="ordersList" class="order-list"></div>
+          </div>
+          <div id="myListingsPanel" class="my-section hidden">
             <div id="myPosted" class="feed-grid"></div>
           </div>
-          <div class="my-section">
-            <h3 class="section-title">Bajarayotgan ishlarim</h3>
-            <div id="myWorking" class="feed-grid"></div>
+          <div id="myApplicationsPanel" class="my-section hidden">
+            <div id="myApplications" class="order-list"></div>
           </div>
         </div>
       </section>
@@ -312,6 +400,16 @@
           <h2 class="display page-title">Shaxsiy kabinet</h2>
           <p class="page-sub">Reyting, e'lonlar va PRO holatingiz bir joyda.</p>
           <div id="profileRoot" class="profile-root"></div>
+        </div>
+      </section>
+
+      <!-- ------------------------------ ADMIN ------------------------------ -->
+      <section id="tab-admin" class="tab">
+        <div class="wrap page-wrap">
+          <p class="eyebrow">Boshqaruv</p>
+          <h2 class="display page-title">Admin panel</h2>
+          <p class="page-sub">Foydalanuvchilar, e'lonlar, buyurtmalar va nizolarni boshqaring.</p>
+          <div id="adminRoot" class="admin-root"></div>
         </div>
       </section>
     </main>
