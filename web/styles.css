@@ -1063,3 +1063,35 @@ select.field {
   .admin-stats { grid-template-columns: repeat(2, minmax(0, 1fr)); }
 }
 
+
+/* ==========================================================================
+   Tab navigation fix — inactive tabs yashiriladi (SPA-like)
+   ========================================================================== */
+.tab {
+  display: none;
+}
+.tab.active {
+  display: block;
+}
+
+/* Notification panel qulayroq */
+.notif-panel {
+  max-height: 70vh;
+  overflow-y: auto;
+  -webkit-overflow-scrolling: touch;
+}
+.notif-item {
+  align-items: flex-start;
+  transition: background-color 0.15s ease;
+}
+.notif-item:active {
+  background: color-mix(in srgb, var(--ink) 8%, var(--surface-soft));
+}
+
+/* Bottom nav: content bilan to'qnashmasligi uchun */
+.app {
+  padding-bottom: calc(76px + env(safe-area-inset-bottom, 0px));
+}
+.content {
+  min-height: calc(100dvh - var(--header-h) - 80px);
+}
