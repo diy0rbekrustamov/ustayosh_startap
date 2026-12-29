@@ -346,7 +346,13 @@ function switchTab(name) {
   state.tab = name;
   $$(".tab").forEach(s => s.classList.toggle("active", s.id === "tab-" + name));
   $$(".tabbar button").forEach(b => b.classList.toggle("active", b.dataset.tab === name));
-  window.scrollTo(0, 0);
+  // Scroll to top of the app content (Telegram WebApp uchun ham ishlaydi)
+  const appEl = document.getElementById("app");
+  if (appEl) {
+    window.scrollTo({ top: 0, behavior: "instant" });
+    // Fallback: agar window.scrollTo ishlamasa
+    setTimeout(() => window.scrollTo(0, 0), 10);
+  }
   if (name === "feed") withErr(loadFeed);
   if (name === "my") withErr(loadMy);
   if (name === "profile") withErr(loadProfile);
