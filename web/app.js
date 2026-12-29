@@ -50,8 +50,25 @@ function initials(name) {
   return String(name || "?").trim().split(/\s+/).slice(0, 2)
     .map(w => w[0].toUpperCase()).join("");
 }
-function emptyHtml(text) {
-  return `<div class="empty">${esc(text)}</div>`;
+const ICON = {
+  briefcase: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect width="20" height="14" x="2" y="7" rx="2" ry="2"/><path d="M16 21V5a2 2 0 0 0-2-2h-4a2 2 0 0 0-2 2v16"/></svg>',
+  swap: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m8 3-4 4 4 4"/><path d="M4 7h16"/><path d="m16 21 4-4-4-4"/><path d="M20 17H4"/></svg>',
+  pin: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 10c0 4.993-5.539 10.193-7.399 11.799a1 1 0 0 1-1.202 0C9.539 20.193 4 14.993 4 10a8 8 0 0 1 16 0"/><circle cx="12" cy="10" r="3"/></svg>',
+  star: '<svg viewBox="0 0 24 24" fill="currentColor" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"/></svg>',
+  search: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="11" cy="11" r="8"/><path d="m21 21-4.3-4.3"/></svg>',
+  briefcaseBig: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect width="20" height="14" x="2" y="7" rx="2" ry="2"/><path d="M16 21V5a2 2 0 0 0-2-2h-4a2 2 0 0 0-2 2v16"/></svg>',
+  wallet: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M19 7V4a1 1 0 0 0-1-1H5a2 2 0 0 0 0 4h15a1 1 0 0 1 1 1v4h-3a2 2 0 0 0 0 4h3a1 1 0 0 0 1-1v-2a1 1 0 0 0-1-1"/><path d="M3 5v14a2 2 0 0 0 2 2h15a1 1 0 0 0 1-1v-4"/></svg>',
+  crown: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M2 18h20"/><path d="m4 15 2-9 6 5 6-5 2 9Z"/></svg>',
+  edit: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 20h9"/><path d="M16.5 3.5a2.12 2.12 0 0 1 3 3L7 19l-4 1 1-4Z"/></svg>',
+  gift: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="8" width="18" height="4" rx="1"/><path d="M12 8v13"/><path d="M19 12v7a2 2 0 0 1-2 2H7a2 2 0 0 1-2-2v-7"/><path d="M7.5 8a2.5 2.5 0 0 1 0-5C10 3 12 8 12 8s2-5 4.5-5a2.5 2.5 0 0 1 0 5"/></svg>',
+  trophy: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 9H4.5a2.5 2.5 0 0 1 0-5H6"/><path d="M18 9h1.5a2.5 2.5 0 0 0 0-5H18"/><path d="M4 22h16"/><path d="M10 14.66V17c0 .55-.47.98-.97 1.21C7.85 18.75 7 20.24 7 22"/><path d="M14 14.66V17c0 .55.47.98.97 1.21C16.15 18.75 17 20.24 17 22"/><path d="M18 2H6v7a6 6 0 0 0 12 0V2Z"/></svg>',
+  chat: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7.9 20A9 9 0 1 0 4 16.1L2 22Z"/></svg>',
+  check: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg>',
+};
+
+function emptyHtml(text, title) {
+  return `<div class="empty-state"><span class="empty-ico">${ICON.search}</span>` +
+    (title ? `<b>${esc(title)}</b>` : "") + `<span>${esc(text)}</span></div>`;
 }
 
 let toastTimer = null;
@@ -177,9 +194,7 @@ async function enterApp() {
 
 function updateWalletChip() {
   if (!state.me) return;
-  $("#walletChip").innerHTML = `<span class="dot"></span>${esc(moneyShort(state.me.balance))} so'm`;
-  const hello = $("#feedHello");
-  if (hello) hello.textContent = "Salom, " + String(state.me.full_name || "").trim().split(/\s+/)[0] + " 👋";
+  $("#walletChip").innerHTML = `${ICON.wallet}<span>${esc(moneyShort(state.me.balance))} so'm</span>`;
 }
 
 async function loadMe() {
@@ -203,38 +218,59 @@ function switchTab(name) {
 
 function kindBadge(t) {
   return t.kind === "paid"
-    ? '<span class="badge paid">💼 Ish bor</span>'
-    : '<span class="badge swap">🔄 Almashuv</span>';
+    ? `<span class="badge badge-job">${ICON.briefcase}Ish bor</span>`
+    : `<span class="badge badge-swap">${ICON.swap}Almashuv</span>`;
 }
 
 function taskCard(t) {
   const statusPill = t.status && t.status !== "open"
-    ? `<span class="pill status-${t.status}">${STATUS[t.status] || t.status}</span>` : "";
+    ? `<span class="badge status-${t.status}">${STATUS[t.status] || t.status}</span>` : "";
   const price = t.kind === "paid"
-    ? `<div class="price">${moneyShort(t.budget)}</div>`
-    : `<div class="swap-offer">Evaziga: ${esc(t.swap_offer)}</div>`;
-  const worker = t.worker_name ? ` · 👷 ${esc(t.worker_name)}` : "";
-  const respCount = t.response_count ? `<span class="resp-count">📨 ${t.response_count} taklif</span>` : "";
-  return `<article class="card task" data-id="${t.id}">
-    <div class="card-top">${kindBadge(t)}${t.boosted ? '<span class="badge pro">PRO</span>' : ""}${statusPill}<span class="date">${dateFmt(t.created_at)}</span></div>
-    <h3>${esc(t.title)}</h3>
-    <p class="desc">${esc(t.description)}</p>
-    <div class="card-price-row">${price}${respCount}</div>
-    <div class="card-foot">
-      <div class="owner">
-        <span class="mini-avatar">${esc(initials(t.owner.full_name))}</span>
-        <span class="owner-meta"><b>${esc(t.owner.full_name)}</b><span>${starsText(t.owner.rating)}</span></span>
+    ? `<p class="lc-price">${money(t.budget)}</p>`
+    : `<p class="lc-price swap">Ko'nikma almashuvi</p>`;
+  const swap = t.kind === "swap" && t.swap_offer
+    ? `<div class="lc-swap"><span class="lc-label">Evaziga</span><span>${esc(t.swap_offer)}</span></div>` : "";
+  const worker = t.worker_name ? `<p class="lc-desc">Ijrochi: <b>${esc(t.worker_name)}</b></p>` : "";
+  const rating = t.owner.rating ? `★ ${Number(t.owner.rating).toFixed(1)}` : "Yangi";
+  const resp = t.response_count ? `<span class="resp">${t.response_count} taklif</span>` : "";
+  return `<article class="listing-card fade-in" data-id="${t.id}">
+    <div class="lc-top">
+      <div class="lc-badges">${kindBadge(t)}<span class="badge badge-neutral">${esc(t.category)}</span>${t.boosted ? '<span class="badge badge-pro">PRO</span>' : ""}${statusPill}</div>
+      <span class="lc-date">${dateFmt(t.created_at)}</span>
+    </div>
+    <h3 class="lc-title">${esc(t.title)}</h3>
+    <p class="lc-desc">${esc(t.description)}</p>
+    ${swap}${worker}
+    <div class="lc-spacer"></div>
+    <div class="lc-price-row">${price}<span class="lc-region">${ICON.pin}${esc(t.region)}</span></div>
+    <div class="lc-foot">
+      <div class="lc-author">
+        <span class="avatar">${esc(initials(t.owner.full_name))}</span>
+        <span class="lc-author-name">${esc(t.owner.full_name)}</span>
       </div>
-      <span class="meta">${esc(t.category)} · ${esc(t.region)}${worker}</span>
+      <div class="lc-meta"><b>${ICON.star}${esc(rating)}</b>${resp}</div>
     </div>
   </article>`;
 }
 
 let searchTimer = null;
 
+function syncSeg() {
+  const seg = $("#kindSeg");
+  if (!seg) return;
+  const buttons = $$("button", seg);
+  buttons.forEach((b, i) => {
+    const on = b.dataset.kind === state.filter.kind;
+    b.classList.toggle("active", on);
+    b.setAttribute("aria-pressed", on ? "true" : "false");
+    if (on) seg.style.setProperty("--tab-index", i);
+  });
+}
+
 async function loadFeed() {
   const list = $("#feedList");
-  list.innerHTML = emptyHtml("Yuklanmoqda...");
+  const count = $("#feedCount");
+  list.innerHTML = emptyHtml("E'lonlar yuklanmoqda...");
   const params = new URLSearchParams();
   const f = state.filter;
   if (f.kind) params.set("kind", f.kind);
@@ -243,9 +279,12 @@ async function loadFeed() {
   if (f.q) params.set("q", f.q);
   await withErr(async () => {
     const data = await API.get("/tasks?" + params.toString());
+    if (count) count.textContent = `${data.tasks.length} ta ochiq e'lon`;
+    const live = $("#liveCount");
+    if (live && !f.kind && !f.region && !f.category && !f.q) live.textContent = moneyShort(data.tasks.length);
     list.innerHTML = data.tasks.length
       ? data.tasks.map(taskCard).join("")
-      : emptyHtml("Bu shartlarga mos e'lon yo'q. Filtrlarni o'zgartiring yoki o'zingiz e'lon joylang!");
+      : emptyHtml("Filtrlarni o'zgartirib ko'ring yoki qidiruvni tozalang.", "Mos e'lon topilmadi");
   });
 }
 
@@ -261,8 +300,8 @@ function closeSheet() {
 
 async function openTask(id) {
   const t = await API.get("/tasks/" + id);
-  let html = `<div class="card-top">${kindBadge(t)}${t.boosted ? '<span class="badge pro">PRO</span>' : ""}` +
-    `<span class="pill status-${t.status}">${STATUS[t.status] || t.status}</span></div>`;
+  let html = `<div class="lc-badges">${kindBadge(t)}<span class="badge badge-neutral">${esc(t.category)}</span>${t.boosted ? '<span class="badge badge-pro">PRO</span>' : ""}` +
+    `<span class="badge status-${t.status}">${STATUS[t.status] || t.status}</span></div>`;
   html += `<h2>${esc(t.title)}</h2><p class="desc pre">${esc(t.description)}</p>`;
   html += `<div class="info-grid">
       <div><span>To'lov</span><b>${t.kind === "paid" ? money(t.budget) : "Almashuv"}</b></div>
@@ -272,10 +311,10 @@ async function openTask(id) {
     </div>`;
   if (t.kind === "swap") html += `<div class="swap-box"><b>Evaziga taklif:</b> ${esc(t.swap_offer)}</div>`;
   if (t.kind === "paid") {
-    html += `<p class="hint">💼 Mablag' escrowda band qilingan. Ish tasdiqlangach ijrochiga o'tadi ` +
+    html += `<p class="hint">Mablag' escrowda band qilingan. Ish tasdiqlangach ijrochiga o'tadi ` +
       `(komissiya ${Math.round(state.meta.commission_rate * 100)}%).</p>`;
   }
-  if (t.worker) html += `<div class="worker-line">👷 Ijrochi: <b>${esc(t.worker.full_name)}</b> · ${starsText(t.worker.rating)}</div>`;
+  if (t.worker) html += `<div class="worker-line">Ijrochi: <b>${esc(t.worker.full_name)}</b> · ${starsText(t.worker.rating)}</div>`;
   if (t.review) {
     html += `<div class="review-box">Baho: ${"⭐".repeat(t.review.stars)} ${esc(t.review.comment)}</div>`;
   }
@@ -287,9 +326,9 @@ async function openTask(id) {
         <div class="resp-head"><b>${esc(r.worker.full_name)}</b><span>${starsText(r.worker.rating)} · ${r.worker.completed_count} ish</span></div>
         <p>${esc(r.message)}</p>`;
       if (r.status === "pending" && t.can.assign) {
-        html += `<button class="btn small primary" onclick="App.assign(${t.id}, ${r.id})">Tanlash</button>`;
+        html += `<button class="btn btn-primary btn-sm" onclick="App.assign(${t.id}, ${r.id})">Tanlash</button>`;
       } else {
-        html += `<span class="pill status-${r.status}">${RESP_STATUS[r.status] || r.status}</span>`;
+        html += `<span class="badge status-${r.status}">${RESP_STATUS[r.status] || r.status}</span>`;
       }
       html += `</div>`;
     });
@@ -297,23 +336,23 @@ async function openTask(id) {
   if (t.can.respond && !t.responses.length) {
     html += `<h3 class="sub">Taklif yuborish</h3>
       <textarea id="respMsg" rows="3" maxlength="1000" placeholder="Nima qila olasiz, qachon tayyor bo'ladi?"></textarea>
-      <button class="btn primary wide" onclick="App.respond(${t.id})">Taklif yuborish</button>`;
+      <button class="btn btn-primary btn-block" onclick="App.respond(${t.id})">Taklif yuborish</button>`;
   } else if (!t.viewer.is_owner && t.responses.length) {
     const r = t.responses[0];
     html += `<p class="hint">Sizning taklifingiz: «${esc(r.message)}» — ${RESP_STATUS[r.status] || r.status}</p>`;
   }
   if (t.can.submit) {
-    html += `<button class="btn primary wide" onclick="App.submit(${t.id})">📤 Ishni topshirdim</button>`;
+    html += `<button class="btn btn-primary btn-block" onclick="App.submit(${t.id})">Ishni topshirdim</button>`;
   }
   if (t.can.complete) {
     html += `<h3 class="sub">Ishni tasdiqlash va baholash</h3>
       <div class="stars-input" id="starsInput">${[1, 2, 3, 4, 5].map(i =>
-        `<button data-v="${i}" onclick="App.setStar(${i})">★</button>`).join("")}</div>
+        `<button type="button" data-v="${i}" onclick="App.setStar(${i})">★</button>`).join("")}</div>
       <input id="reviewComment" maxlength="500" placeholder="Izoh (ixtiyoriy)">
-      <button class="btn primary wide" onclick="App.complete(${t.id})">✅ Tasdiqlash</button>`;
+      <button class="btn btn-primary btn-block" onclick="App.complete(${t.id})">Tasdiqlash</button>`;
   }
   if (t.can.cancel) {
-    html += `<button class="btn danger wide" onclick="App.cancel(${t.id})">E'lonni bekor qilish</button>`;
+    html += `<button class="btn btn-danger btn-block" onclick="App.cancel(${t.id})">E'lonni bekor qilish</button>`;
   }
   showSheet(html);
   if (t.can.complete) setStar(5);
@@ -331,10 +370,10 @@ async function loadMy() {
     const data = await API.get("/my-tasks");
     $("#myPosted").innerHTML = data.posted.length
       ? data.posted.map(taskCard).join("")
-      : emptyHtml("Siz hali e'lon joylamagansiz. «E'lon» bo'limida birinchisini joylang!");
+      : emptyHtml("Birinchi e'loningizni joylang — mos bajaruvchi yoki sherik tez topiladi.", "Hozircha e'loningiz yo'q");
     $("#myWorking").innerHTML = data.working.length
       ? data.working.map(taskCard).join("")
-      : emptyHtml("Hozircha bajarayotgan ishingiz yo'q. Lentadan mos ishni toping!");
+      : emptyHtml("Lentadagi e'lonlarga taklif yuboring — javoblar shu yerda ko'rinadi.", "Hozircha bajarayotgan ishingiz yo'q");
   });
 }
 
@@ -370,55 +409,81 @@ async function loadProfile() {
       .map(r => `<option ${r === u.region ? "selected" : ""}>${esc(r)}</option>`).join("");
 
     $("#profileRoot").innerHTML = `
-      <div class="hero">
+      <section class="glass-surface profile-hero">
         <div class="profile-head">
-          <div class="avatar">${esc(initials(u.full_name))}</div>
-          <div class="grow">
-            <h2>${esc(u.full_name)}</h2>
-            <p>${u.username ? "@" + esc(u.username) + " · " : ""}${esc(u.region)} ${u.pro ? '<span class="badge pro">PRO</span>' : ""}</p>
+          <span class="avatar avatar-84">${esc(initials(u.full_name))}</span>
+          <div class="profile-info">
+            <div class="profile-name-row">
+              <h2>${esc(u.full_name)}</h2>
+              ${u.pro ? '<span class="badge badge-success">PRO</span>' : ""}
+            </div>
+            <div class="profile-meta">
+              <b><span class="star-ico">${ICON.star}</span>${u.rating ? Number(u.rating).toFixed(1) : "Yangi"} · ${u.rating_count} ta sharh</b>
+              <span class="meta-inline">${ICON.pin}${esc(u.region)}</span>
+              ${u.username ? `<span>@${esc(u.username)}</span>` : ""}
+            </div>
+            ${u.bio ? `<p class="profile-bio">${esc(u.bio)}</p>` : ""}
+            ${u.skills ? `<span class="profile-skills">${esc(u.skills)}</span>` : ""}
           </div>
         </div>
-        <div class="stats">
-          <div><b>${u.rating ? Number(u.rating).toFixed(1) : "—"}</b><span>Reyting (${u.rating_count})</span></div>
-          <div><b>${u.completed_count}</b><span>Bajarilgan ish</span></div>
-          <div><b>${moneyShort(u.balance)}</b><span>Hamyon, so'm</span></div>
-        </div>
+      </section>
+
+      <section class="stats-grid">
+        <div class="card stat-card"><span class="stat-ico">${ICON.star}</span><p class="stat-val">${u.rating ? Number(u.rating).toFixed(1) : "—"}</p><p class="stat-label">Reyting</p></div>
+        <div class="card stat-card"><span class="stat-ico">${ICON.check}</span><p class="stat-val">${u.completed_count}</p><p class="stat-label">Bajarilgan ish</p></div>
+        <div class="card stat-card"><span class="stat-ico">${ICON.wallet}</span><p class="stat-val">${moneyShort(u.balance)}</p><p class="stat-label">Hamyon, so'm</p></div>
+      </section>
+
+      <div class="profile-col">
+        <section class="card panel pro-panel">
+          <div>
+            <b>PRO-profil</b>
+            <p class="hint">${u.pro ? "Faol: " + dateFmt(u.pro_until) + " gacha" : `E'lonlaringiz lentada yuqorida turadi. ${money(state.meta.pro_price)} / ${state.meta.pro_days} kun`}</p>
+          </div>
+          <button class="btn btn-primary btn-sm" onclick="App.buyPro()">${u.pro ? "Uzaytirish" : "Olish"}</button>
+        </section>
+
+        <section class="card panel">
+          <h3 class="panel-title">${ICON.wallet}Hamyon</h3>
+          <div class="topup-row">
+            <button class="btn btn-secondary btn-sm" onclick="App.topup(50000)">+50 000</button>
+            <button class="btn btn-secondary btn-sm" onclick="App.topup(100000)">+100 000</button>
+            <button class="btn btn-secondary btn-sm" onclick="App.topup(300000)">+300 000</button>
+          </div>
+          <p class="hint">Demo to'ldirish. Haqiqiy to'lov (Click / Payme) keyingi bosqichda ulanadi.</p>
+          <div class="tx-list">${txHtml}</div>
+        </section>
+
+        <section class="card panel">
+          <h3 class="panel-title">${ICON.trophy}Portfel</h3>
+          ${portHtml}
+        </section>
       </div>
-      ${u.bio || u.skills ? `<div class="panel"><p>${esc(u.bio)}</p>${u.skills ? `<p class="skills">🛠 ${esc(u.skills)}</p>` : ""}</div>` : ""}
-      <div class="panel pro-panel">
-        <div>
-          <b>👑 PRO-profil</b>
-          <p class="hint">${u.pro ? "Faol: " + dateFmt(u.pro_until) + " gacha" : `E'lonlaringiz lentada yuqorida turadi. ${money(state.meta.pro_price)} / ${state.meta.pro_days} kun`}</p>
-        </div>
-        <button class="btn small primary" onclick="App.buyPro()">${u.pro ? "Uzaytirish" : "Olish"}</button>
+
+      <div class="profile-col">
+        <section class="card panel">
+          <h3 class="panel-title">${ICON.edit}Profilni tahrirlash</h3>
+          <div><label class="label" for="pName">Ism</label><input class="field" id="pName" value="${esc(u.full_name)}" maxlength="60"></div>
+          <div><label class="label" for="pRegion">Hudud</label><select class="field" id="pRegion">${regionOpts}</select></div>
+          <div><label class="label" for="pBio">Bio</label><textarea class="field" id="pBio" rows="2" maxlength="300">${esc(u.bio)}</textarea></div>
+          <div><label class="label" for="pSkills">Ko'nikmalar</label><input class="field" id="pSkills" value="${esc(u.skills)}" maxlength="200" placeholder="SMM, Python, tarjima"></div>
+          <button class="btn btn-primary btn-block" onclick="App.saveProfile()">Saqlash</button>
+        </section>
+
+        <section class="card panel">
+          <h3 class="panel-title">${ICON.gift}Referal</h3>
+          <p class="hint">Do'stingiz botga sizning kodingiz bilan kirsa, sizga ${money(state.meta.ref_bonus)} bonus tushadi.</p>
+          <div class="ref-code">${esc(u.ref_code)}</div>
+          ${state.meta.bot_username ? `<p class="hint">Havola: t.me/${esc(state.meta.bot_username)}?start=${esc(u.ref_code)}</p>` : ""}
+        </section>
+
+        <section class="card panel">
+          <h3 class="panel-title">${ICON.chat}Baholar</h3>
+          ${revHtml}
+        </section>
       </div>
-      <div class="panel">
-        <h3>👛 Hamyon</h3>
-        <div class="topup-row">
-          <button class="btn small" onclick="App.topup(50000)">+50 000</button>
-          <button class="btn small" onclick="App.topup(100000)">+100 000</button>
-          <button class="btn small" onclick="App.topup(300000)">+300 000</button>
-        </div>
-        <p class="hint">Demo to'ldirish. Haqiqiy to'lov (Click / Payme) keyingi bosqichda ulanadi.</p>
-        <div class="tx-list">${txHtml}</div>
-      </div>
-      <div class="panel">
-        <h3>✏️ Profilni tahrirlash</h3>
-        <label>Ism</label><input id="pName" value="${esc(u.full_name)}" maxlength="60">
-        <label>Hudud</label><select id="pRegion">${regionOpts}</select>
-        <label>Bio</label><textarea id="pBio" rows="2" maxlength="300">${esc(u.bio)}</textarea>
-        <label>Ko'nikmalar</label><input id="pSkills" value="${esc(u.skills)}" maxlength="200" placeholder="SMM, Python, tarjima">
-        <button class="btn primary wide" onclick="App.saveProfile()">Saqlash</button>
-      </div>
-      <div class="panel">
-        <h3>🎁 Referal</h3>
-        <p class="hint">Do'stingiz botga sizning kodingiz bilan kirsa, sizga ${money(state.meta.ref_bonus)} bonus tushadi.</p>
-        <div class="ref-code">${esc(u.ref_code)}</div>
-        ${state.meta.bot_username ? `<p class="hint">Havola: t.me/${esc(state.meta.bot_username)}?start=${esc(u.ref_code)}</p>` : ""}
-      </div>
-      <div class="panel"><h3>🏆 Portfel</h3>${portHtml}</div>
-      <div class="panel"><h3>💬 Baholar</h3>${revHtml}</div>
-      <button class="btn ghost wide" onclick="App.logout()">Chiqish</button>`;
+
+      <button class="btn btn-ghost btn-block logout-btn" onclick="App.logout()">Chiqish</button>`;
   });
 }
 
@@ -537,6 +602,14 @@ const App = {
   buyPro() { buyPro(); },
   topup(amount) { topup(amount); },
   logout() { logout(); },
+  goTab(name) { switchTab(name); },
+  heroSearch(event) {
+    if (event) event.preventDefault();
+    const el = $("#feed");
+    if (el) el.scrollIntoView({ behavior: "smooth", block: "start" });
+    state.filter.q = ($("#fSearch").value || "").trim();
+    withErr(loadFeed);
+  },
 };
 window.App = App;
 
@@ -546,8 +619,8 @@ function bindEvents() {
   $$(".tabbar button").forEach(b => b.addEventListener("click", () => switchTab(b.dataset.tab)));
 
   $$("#kindSeg button").forEach(b => b.addEventListener("click", () => {
-    $$("#kindSeg button").forEach(x => x.classList.toggle("active", x === b));
     state.filter.kind = b.dataset.kind;
+    syncSeg();
     withErr(loadFeed);
   }));
   $("#fRegion").addEventListener("change", e => { state.filter.region = e.target.value; withErr(loadFeed); });
@@ -556,22 +629,21 @@ function bindEvents() {
     clearTimeout(searchTimer);
     searchTimer = setTimeout(() => {
       state.filter.q = e.target.value.trim();
-      withErr(loadFeed);
+      if (state.tab !== "feed") switchTab("feed");
+      else withErr(loadFeed);
     }, 350);
   });
 
-  $("#tKindPaid").addEventListener("click", () => {
-    $("#tKindPaid").classList.add("active");
-    $("#tKindSwap").classList.remove("active");
-    $("#paidFields").classList.remove("hidden");
-    $("#swapFields").classList.add("hidden");
-  });
-  $("#tKindSwap").addEventListener("click", () => {
-    $("#tKindSwap").classList.add("active");
-    $("#tKindPaid").classList.remove("active");
-    $("#swapFields").classList.remove("hidden");
-    $("#paidFields").classList.add("hidden");
-  });
+  function switchKind(kind) {
+    $("#tKindPaid").classList.toggle("active", kind === "paid");
+    $("#tKindSwap").classList.toggle("active", kind === "swap");
+    $("#tKindPaid").setAttribute("aria-pressed", kind === "paid" ? "true" : "false");
+    $("#tKindSwap").setAttribute("aria-pressed", kind === "swap" ? "true" : "false");
+    $("#paidFields").classList.toggle("hidden", kind !== "paid");
+    $("#swapFields").classList.toggle("hidden", kind !== "swap");
+  }
+  $("#tKindPaid").addEventListener("click", () => switchKind("paid"));
+  $("#tKindSwap").addEventListener("click", () => switchKind("swap"));
 
   $("#loginBtn").addEventListener("click", loginDemo);
   $("#loginName").addEventListener("keydown", e => { if (e.key === "Enter") loginDemo(); });
@@ -579,8 +651,12 @@ function bindEvents() {
   $("#sheetClose").addEventListener("click", closeSheet);
   $("#sheetBackdrop").addEventListener("click", closeSheet);
 
+  $$(".hud-card").forEach(card => card.addEventListener("click", () => {
+    card.setAttribute("aria-pressed", card.getAttribute("aria-pressed") === "true" ? "false" : "true");
+  }));
+
   document.addEventListener("click", e => {
-    const card = e.target.closest(".card.task");
+    const card = e.target.closest(".listing-card");
     if (card && card.dataset.id) App.openTask(card.dataset.id);
   });
 }

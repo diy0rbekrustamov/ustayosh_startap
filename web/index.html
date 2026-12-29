@@ -1,172 +1,354 @@
 <!doctype html>
-<html lang="uz">
+<html lang="uz" data-theme="warm">
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-  <meta name="theme-color" content="#f4f0ff">
-  <title>UstaYosh — tezkor mikrovazifalar</title>
+  <meta name="theme-color" content="#f5eede">
+  <title>UstaYosh — Ish top. Ko'nikma almash.</title>
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Baloo+2:wght@600;700;800&family=Nunito:wght@400;600;700;800;900&display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&family=Plus+Jakarta+Sans:ital,wght@0,400..800;1,400..800&display=swap" rel="stylesheet">
   <link rel="stylesheet" href="styles.css">
   <script src="https://telegram.org/js/telegram-web-app.js"></script>
 </head>
 <body>
-  <svg xmlns="http://www.w3.org/2000/svg" width="0" height="0" style="position:absolute" aria-hidden="true">
-    <symbol id="usta" viewBox="0 0 120 120">
-      <circle cx="60" cy="68" r="42" fill="#ffd9c2"/>
-      <path d="M22 52c0-24 17-40 38-40s38 16 38 40Z" fill="#ffc93c"/>
-      <path d="M50 14h20v36H50z" fill="#ffdf7e"/>
-      <rect x="12" y="47" width="96" height="12" rx="6" fill="#f5a900"/>
-      <ellipse cx="44" cy="76" rx="5.5" ry="7" fill="#2b2350"/>
-      <ellipse cx="76" cy="76" rx="5.5" ry="7" fill="#2b2350"/>
-      <circle cx="46" cy="73" r="2" fill="#fff"/>
-      <circle cx="78" cy="73" r="2" fill="#fff"/>
-      <ellipse cx="33" cy="87" rx="7" ry="4.5" fill="#ff7eb6" opacity=".65"/>
-      <ellipse cx="87" cy="87" rx="7" ry="4.5" fill="#ff7eb6" opacity=".65"/>
-      <path d="M50 88q10 11 20 0" fill="none" stroke="#2b2350" stroke-width="4" stroke-linecap="round"/>
-    </symbol>
-  </svg>
-  <div id="login" class="login hidden">
-    <div class="login-glow g1"></div>
-    <div class="login-glow g2"></div>
-    <div class="login-wrap">
-      <div class="logo-tile"><svg role="img" aria-label="UstaYosh"><use href="#usta"/></svg></div>
-      <h1 class="login-title">UstaYosh</h1>
-      <p class="lead">16–30 yoshlar uchun tezkor mikrovazifalar va ko'nikma almashish.</p>
-      <ul class="features">
-        <li>
-          <span class="f-ico paid"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="2" y="7" width="20" height="14" rx="3"/><path d="M8 7V5a2 2 0 0 1 2-2h4a2 2 0 0 1 2 2v2"/></svg></span>
-          <div><b>Ish bor</b><span>Pul evaziga kichik vazifalar</span></div>
-        </li>
-        <li>
-          <span class="f-ico swap"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M17 3l4 4-4 4"/><path d="M3 7h18"/><path d="M7 21l-4-4 4-4"/><path d="M21 17H3"/></svg></span>
-          <div><b>Almashuv</b><span>Bilim evaziga bilim</span></div>
-        </li>
-        <li>
-          <span class="f-ico trust"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3l7 3v6c0 4.4-3 8.4-7 9-4-.6-7-4.6-7-9V6l7-3Z"/><path d="M9 12l2 2 4-4"/></svg></span>
-          <div><b>Ishonch</b><span>Reyting, portfel va escrow to'lov</span></div>
-        </li>
-      </ul>
-      <div class="login-form">
-        <label for="loginName">Ismingiz</label>
-        <input id="loginName" placeholder="Masalan: Aziz" maxlength="60" autocomplete="off">
-        <button id="loginBtn" class="btn primary wide">Kirish</button>
-        <p class="hint center">Telegram Mini App ichida avtomatik kirasiz. Veb kirish — demo rejim.</p>
+  <!-- ============================== LOGIN ============================== -->
+  <div id="login" class="login hidden hero-backdrop">
+    <div class="wrap login-wrap">
+      <div class="brand login-brand">
+        <span class="brand-mark">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="22 7 13.5 15.5 8.5 10.5 2 17"/><polyline points="16 7 22 7 22 13"/></svg>
+        </span>
+        <span class="brand-name">Usta<em>Yosh</em></span>
+      </div>
+      <p class="eyebrow center">Telegram Mini App</p>
+      <h1 class="display login-title">Xush kelibsiz</h1>
+      <p class="lead center">16–30 yoshlar uchun tezkor mikrovazifalar va ko'nikma almashish.<br>Hisobingizga kirib, ishlarni davom ettiring.</p>
+
+      <div class="glass-surface login-card">
+        <ul class="features">
+          <li>
+            <span class="f-ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect width="20" height="14" x="2" y="7" rx="2" ry="2"/><path d="M16 21V5a2 2 0 0 0-2-2h-4a2 2 0 0 0-2 2v16"/></svg></span>
+            <div><b>Ish bor</b><span>Pul evaziga kichik vazifalar, escrow himoyasida</span></div>
+          </li>
+          <li>
+            <span class="f-ico sand"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m8 3-4 4 4 4"/><path d="M4 7h16"/><path d="m16 21 4-4-4-4"/><path d="M20 17H4"/></svg></span>
+            <div><b>Almashuv</b><span>Bilim evaziga bilim — ko'nikma almashish</span></div>
+          </li>
+          <li>
+            <span class="f-ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 13c0 5-3.5 7.5-7.66 8.95a1 1 0 0 1-.67-.01C7.5 20.5 4 18 4 13V6a1 1 0 0 1 1-1c2 0 4.5-1.2 6.24-2.72a1.17 1.17 0 0 1 1.52 0C14.51 3.81 17 5 19 5a1 1 0 0 1 1 1z"/><path d="m9 12 2 2 4-4"/></svg></span>
+            <div><b>Ishonch</b><span>5 yulduzli reyting, portfel va escrow to'lov</span></div>
+          </li>
+        </ul>
+        <div class="login-form">
+          <label class="label" for="loginName">Ismingiz</label>
+          <input class="field" id="loginName" placeholder="Masalan: Aziza Karimova" maxlength="60" autocomplete="off">
+          <button id="loginBtn" class="btn btn-primary btn-lg btn-block">Kirish</button>
+          <p class="hint center">Telegram Mini App ichida avtomatik kirasiz. Veb kirish — demo rejim.</p>
+        </div>
       </div>
     </div>
   </div>
 
+  <!-- =============================== APP =============================== -->
   <div id="app" class="app hidden">
-    <header class="topbar">
-      <div class="brand">
-        <span class="brand-mark"><svg aria-hidden="true"><use href="#usta"/></svg></span>
-        <span class="brand-name">Usta<em>Yosh</em></span>
+    <header class="glass-header">
+      <div class="wrap header-inner">
+        <a class="brand" href="#" onclick="App.goTab('feed'); return false;" aria-label="UstaYosh bosh sahifa">
+          <span class="brand-mark">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="22 7 13.5 15.5 8.5 10.5 2 17"/><polyline points="16 7 22 7 22 13"/></svg>
+          </span>
+          <span class="brand-name">Usta<em>Yosh</em></span>
+        </a>
+        <div class="header-actions">
+          <div class="glass-pill wallet-chip" id="walletChip">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M19 7V4a1 1 0 0 0-1-1H5a2 2 0 0 0 0 4h15a1 1 0 0 1 1 1v4h-3a2 2 0 0 0 0 4h3a1 1 0 0 0 1-1v-2a1 1 0 0 0-1-1"/><path d="M3 5v14a2 2 0 0 0 2 2h15a1 1 0 0 0 1-1v-4"/></svg>
+            <span>0 so'm</span>
+          </div>
+        </div>
       </div>
-      <div class="wallet-chip" id="walletChip">0 so'm</div>
     </header>
 
     <main class="content">
+      <!-- ------------------------------ LENTA ------------------------------ -->
       <section id="tab-feed" class="tab active">
-        <div class="feed-hero">
-          <div class="bubble">
-            <p class="hello" id="feedHello">Salom!</p>
-            <h2>Bugun nima ish qilamiz?</h2>
-          </div>
-          <svg class="buddy" aria-hidden="true"><use href="#usta"/></svg>
-        </div>
-        <div class="segmented" id="kindSeg">
-          <button data-kind="" class="active">Hammasi</button>
-          <button data-kind="paid">Ish bor</button>
-          <button data-kind="swap">Almashuv</button>
-        </div>
-        <div class="search-wrap">
-          <svg class="search-ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="11" cy="11" r="7"/><path d="M20 20l-3.5-3.5"/></svg>
-          <input id="fSearch" class="search" placeholder="Qidirish: SMM, tarjima, montaj...">
-        </div>
-        <div class="filters">
-          <select id="fRegion" aria-label="Hudud"></select>
-          <select id="fCategory" aria-label="Yo'nalish"></select>
-        </div>
-        <div id="feedList" class="list"></div>
-      </section>
+        <div class="hero-backdrop">
+          <div class="wrap hero-grid">
+            <div class="hero-copy">
+              <p class="eyebrow">O'zbekiston yoshlari uchun · 16–30 yosh</p>
+              <h1 class="display hero-title">Ish top.<br><span class="accent-serif accent-ink">Ko'nikma almash.</span></h1>
+              <p class="hero-sub">Mikro-ishlar yoki ko'nikma almashuvi — bir necha daqiqada e'lon toping, escrow himoyasida xavfsiz ishlang.</p>
 
-      <section id="tab-new" class="tab">
-        <h2 class="page-title">Yangi e'lon</h2>
-        <p class="page-sub">Vazifani yozing — 1 daqiqada e'lon tayyor.</p>
-        <div class="segmented" id="tKindSeg">
-          <button id="tKindPaid" class="active">💼 Ish bor</button>
-          <button id="tKindSwap">🔄 Almashuv</button>
-        </div>
-        <div class="form-card">
-          <label>Sarlavha</label>
-          <input id="tTitle" maxlength="100" placeholder="Masalan: 5 ta postga matn yozish">
-          <label>Tavsif</label>
-          <textarea id="tDesc" rows="4" maxlength="2000" placeholder="Vazifa, muddat va talablar"></textarea>
-          <div class="row2">
-            <div><label>Yo'nalish</label><select id="tCategory"></select></div>
-            <div><label>Hudud</label><select id="tRegion"></select></div>
-          </div>
-          <div id="paidFields">
-            <label>Byudjet (so'm)</label>
-            <div class="money-input">
-              <input id="tBudget" type="number" min="5000" step="1000" placeholder="50000">
-              <span>so'm</span>
+              <form class="glass-surface hero-search" role="search" onsubmit="App.heroSearch(event)">
+                <div class="hero-search-field">
+                  <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="11" cy="11" r="8"/><path d="m21 21-4.3-4.3"/></svg>
+                  <input id="fSearch" type="search" placeholder="Qaysi ish kerak? Masalan: Instagram matni" aria-label="E'lonlar ichidan qidirish" maxlength="120" enterkeyhint="search">
+                </div>
+                <button type="submit" class="btn btn-primary">
+                  Qidirish
+                  <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14"/><path d="m12 5 7 7-7 7"/></svg>
+                </button>
+              </form>
+
+              <div class="social-proof">
+                <div class="proof-avatars" aria-hidden="true">
+                  <img src="photos/avatar-malika.webp" alt="">
+                  <img src="photos/avatar-dilshod.webp" alt="">
+                  <img src="photos/avatar-zilola.webp" alt="">
+                </div>
+                <div class="proof-text">
+                  <b><span class="stars-row" aria-hidden="true">★★★★★</span> 4.8 o'rtacha reyting</b>
+                  <span>2 400+ yosh allaqachon ish topdi</span>
+                </div>
+              </div>
             </div>
-            <p class="hint" id="escrowHint">Mablag' escrowga band qilinadi.</p>
+
+            <div class="hero-visual">
+              <div class="hero-photo">
+                <img src="photos/hero-main.webp" alt="Stol atrofida birgalikda ishlayotgan yoshlar">
+                <div class="hero-photo-pills">
+                  <span class="glass-pill"><span class="live-dot" aria-hidden="true"></span>Escrow himoyasi</span>
+                  <span class="glass-pill">50 000 so'm</span>
+                </div>
+              </div>
+              <button type="button" class="hud-card hud-escrow" aria-pressed="false">
+                <span class="hud-top">
+                  <span class="hud-eyebrow">
+                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 13c0 5-3.5 7.5-7.66 8.95a1 1 0 0 1-.67-.01C7.5 20.5 4 18 4 13V6a1 1 0 0 1 1-1c2 0 4.5-1.2 6.24-2.72a1.17 1.17 0 0 1 1.52 0C14.51 3.81 17 5 19 5a1 1 0 0 1 1 1z"/><path d="m9 12 2 2 4-4"/></svg>
+                    Escrow himoyasi
+                  </span>
+                  <span class="live-dot" aria-hidden="true"></span>
+                </span>
+                <span class="hud-amount">50 000 so'm</span>
+                <span class="hud-note">Ish tasdiqlangach ozod qilinadi</span>
+                <span class="hud-more">Batafsil ko'rish
+                  <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m6 9 6 6 6-6"/></svg>
+                </span>
+                <span class="hud-detail"><span>To'lov platformada ushlanadi. Ish topshirilib, buyurtma egasi tasdiqlagach, mablag' bajaruvchiga o'tadi.</span></span>
+              </button>
+              <button type="button" class="hud-card hud-job" aria-pressed="false">
+                <span class="hud-top">
+                  <span class="badge badge-job"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect width="20" height="14" x="2" y="7" rx="2" ry="2"/><path d="M16 21V5a2 2 0 0 0-2-2h-4a2 2 0 0 0-2 2v16"/></svg>Ish bor</span>
+                  <span class="hud-note">Dizayn · Samarqand</span>
+                </span>
+                <span class="hud-job-title">Landing page layout</span>
+                <span class="hud-job-row">
+                  <span class="hud-job-price">150 000 so'm</span>
+                  <span class="hud-more">Batafsil ko'rish
+                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m6 9 6 6 6-6"/></svg>
+                  </span>
+                </span>
+                <span class="hud-detail"><span>Figma'da landing sahifa. 3 kun muddat, escrowda 150 000 so'm.</span></span>
+              </button>
+            </div>
           </div>
-          <div id="swapFields" class="hidden">
-            <label>Evaziga nimani taklif qilasiz?</label>
-            <input id="tSwap" maxlength="500" placeholder="Masalan: Python asoslari (8 dars)">
+        </div>
+
+        <section class="wrap trust-wrap" aria-label="Ishonch qatlami">
+          <div class="glass-surface trust-panel">
+            <div class="trust-item">
+              <span class="trust-ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 13c0 5-3.5 7.5-7.66 8.95a1 1 0 0 1-.67-.01C7.5 20.5 4 18 4 13V6a1 1 0 0 1 1-1c2 0 4.5-1.2 6.24-2.72a1.17 1.17 0 0 1 1.52 0C14.51 3.81 17 5 19 5a1 1 0 0 1 1 1z"/><path d="m9 12 2 2 4-4"/></svg></span>
+              <div><h2>Escrow</h2><p>To'lov ish tasdiqlanguncha platformada saqlanadi</p></div>
+            </div>
+            <div class="trust-item">
+              <span class="trust-ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3.85 8.62a4 4 0 0 1 4.78-4.77 4 4 0 0 1 6.74 0 4 4 0 0 1 4.78 4.78 4 4 0 0 1 0 6.74 4 4 0 0 1-4.77 4.78 4 4 0 0 1-6.75 0 4 4 0 0 1-4.78-4.77 4 4 0 0 1 0-6.76Z"/><path d="m9 12 2 2 4-4"/></svg></span>
+              <div><h2>5 yulduzli portfolio</h2><p>Tasdiqlangan profil, reyting va sharhlar</p></div>
+            </div>
+            <div class="trust-item">
+              <span class="trust-ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><line x1="19" x2="5" y1="5" y2="19"/><circle cx="6.5" cy="6.5" r="2.5"/><circle cx="17.5" cy="17.5" r="2.5"/></svg></span>
+              <div><h2>10% komissiya</h2><p>Faqat muvaffaqiyatli buyurtmadan olinadi</p></div>
+            </div>
+            <div class="trust-live">
+              <div class="trust-live-top">
+                <span class="trust-live-label"><span class="live-dot" aria-hidden="true"></span>Jonli</span>
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M16 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M22 21v-2a4 4 0 0 0-3-3.87"/><path d="M16 3.13a4 4 0 0 1 0 7.75"/></svg>
+              </div>
+              <p class="trust-live-num"><b id="liveCount">—</b><span>ta ochiq e'lon</span></p>
+              <p class="trust-live-caption">Bugun platformada mavjud ishlar</p>
+            </div>
           </div>
-          <button class="btn primary wide" onclick="App.createTask()">E'lonni joylash</button>
+        </section>
+
+        <section id="feed" class="wrap feed-section scroll-mt" aria-labelledby="feed-title">
+          <div class="feed-head">
+            <div>
+              <p class="eyebrow">Lenta</p>
+              <h2 id="feed-title" class="display feed-title">Siz uchun ishlar</h2>
+            </div>
+            <div class="segmented" id="kindSeg" role="group" aria-label="E'lon turi">
+              <span class="segmented-indicator" aria-hidden="true"></span>
+              <button type="button" data-kind="" class="segmented-tab active" aria-pressed="true">Barchasi</button>
+              <button type="button" data-kind="paid" class="segmented-tab" aria-pressed="false">Ish bor</button>
+              <button type="button" data-kind="swap" class="segmented-tab" aria-pressed="false">Almashuv</button>
+            </div>
+          </div>
+
+          <div class="feed-controls">
+            <div class="filter-select">
+              <select id="fCategory" class="field field-sm" aria-label="Yo'nalish"></select>
+            </div>
+            <div class="filter-select">
+              <select id="fRegion" class="field field-sm" aria-label="Hudud"></select>
+            </div>
+            <p id="feedCount" class="feed-count" aria-live="polite"></p>
+          </div>
+
+          <div id="feedList" class="feed-grid"></div>
+        </section>
+
+        <section class="wrap cta-wrap" aria-label="Boshlash">
+          <div class="cta-panel">
+            <div class="cta-copy">
+              <p class="cta-eyebrow"><span aria-hidden="true"></span>Bugun boshlang</p>
+              <h2 class="display cta-title">Bugun birinchi ishingizni toping</h2>
+              <p class="cta-sub">Ro'yxatdan o'tish 30 soniya oladi. E'lon joylang yoki birinchi buyurtmani qabul qiling.</p>
+              <ul class="cta-points">
+                <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg>Escrow</li>
+                <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg>5 yulduzli portfolio</li>
+                <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg>10% komissiya</li>
+              </ul>
+            </div>
+            <div class="cta-actions">
+              <button type="button" class="btn btn-inverse btn-lg" onclick="App.goTab('new')">E'lon berish
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14"/><path d="m12 5 7 7-7 7"/></svg>
+              </button>
+              <button type="button" class="btn btn-outline-light btn-lg" onclick="App.goTab('feed')">Ishlarni ko'rish</button>
+            </div>
+          </div>
+        </section>
+      </section>
+
+      <!-- ------------------------------ E'LON ------------------------------ -->
+      <section id="tab-new" class="tab">
+        <div class="wrap page-wrap">
+          <p class="eyebrow">Yangi e'lon</p>
+          <h2 class="display page-title">E'lon berish</h2>
+          <p class="page-sub">Ish yoki ko'nikma almashuvi haqida bir necha satr yozing — mos odam tez topiladi.</p>
+
+          <form class="card form-card" onsubmit="event.preventDefault(); App.createTask();">
+            <fieldset class="fieldset">
+              <legend class="label">E'lon turi</legend>
+              <div class="type-grid">
+                <button type="button" id="tKindPaid" class="type-card active" aria-pressed="true">
+                  <span class="type-card-top">
+                    <span class="type-card-title"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect width="20" height="14" x="2" y="7" rx="2" ry="2"/><path d="M16 21V5a2 2 0 0 0-2-2h-4a2 2 0 0 0-2 2v16"/></svg>Ish bor</span>
+                    <span class="type-check" aria-hidden="true">✓</span>
+                  </span>
+                  <span class="type-card-desc">Pullik mikro-vazifa, escrow orqali xavfsiz to'lov</span>
+                </button>
+                <button type="button" id="tKindSwap" class="type-card swap" aria-pressed="false">
+                  <span class="type-card-top">
+                    <span class="type-card-title"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m8 3-4 4 4 4"/><path d="M4 7h16"/><path d="m16 21 4-4-4-4"/><path d="M20 17H4"/></svg>Almashuv</span>
+                    <span class="type-check" aria-hidden="true">✓</span>
+                  </span>
+                  <span class="type-card-desc">Ko'nikma almashish — pul ishtirok etmaydi</span>
+                </button>
+              </div>
+            </fieldset>
+
+            <div class="form-row">
+              <label class="label" for="tTitle">Sarlavha</label>
+              <input class="field" id="tTitle" maxlength="100" placeholder="Masalan: Kafe uchun 5 ta Instagram post matni">
+            </div>
+
+            <div class="form-row">
+              <label class="label" for="tDesc">Tavsif</label>
+              <textarea class="field" id="tDesc" rows="5" maxlength="2000" placeholder="Nima qilish kerak, qanday natija kutiladi va qancha muddatda?"></textarea>
+            </div>
+
+            <div class="form-grid2">
+              <div class="form-row">
+                <label class="label" for="tCategory">Yo'nalish</label>
+                <select class="field" id="tCategory"></select>
+              </div>
+              <div class="form-row">
+                <label class="label" for="tRegion">Hudud</label>
+                <select class="field" id="tRegion"></select>
+              </div>
+            </div>
+
+            <div id="paidFields" class="form-row">
+              <label class="label" for="tBudget">Byudjet (so'm)</label>
+              <div class="money-input">
+                <input class="field" id="tBudget" type="number" min="5000" step="1000" placeholder="50 000">
+                <span>so'm</span>
+              </div>
+              <p class="hint" id="escrowHint">Mablag' escrowga band qilinadi.</p>
+            </div>
+
+            <div id="swapFields" class="form-row hidden">
+              <label class="label" for="tSwap">Evaziga nimani taklif qilasiz?</label>
+              <input class="field" id="tSwap" maxlength="500" placeholder="Masalan: Python asoslari (8 dars)">
+              <p class="hint">Almashuvda pul ishtirok etmaydi — faqat ko'nikma almashinadi.</p>
+            </div>
+
+            <button type="submit" class="btn btn-primary btn-lg btn-block">E'lonni joylash</button>
+          </form>
         </div>
       </section>
 
+      <!-- ----------------------------- MENING ----------------------------- -->
       <section id="tab-my" class="tab">
-        <h2 class="page-title">Mening e'lonlarim</h2>
-        <p class="page-sub">Siz joylagan vazifalar.</p>
-        <div id="myPosted" class="list"></div>
-        <h2 class="page-title spaced">Bajarayotgan ishlarim</h2>
-        <p class="page-sub">Siz tanlangan ijrochi sifatida.</p>
-        <div id="myWorking" class="list"></div>
+        <div class="wrap page-wrap">
+          <p class="eyebrow">Boshqaruv paneli</p>
+          <h2 class="display page-title">Mening ishlarim</h2>
+          <p class="page-sub">E'lonlaringiz, arizalar va bajarayotgan ishlaringiz bir joyda.</p>
+
+          <div class="my-section">
+            <h3 class="section-title">E'lonlarim</h3>
+            <div id="myPosted" class="feed-grid"></div>
+          </div>
+          <div class="my-section">
+            <h3 class="section-title">Bajarayotgan ishlarim</h3>
+            <div id="myWorking" class="feed-grid"></div>
+          </div>
+        </div>
       </section>
 
+      <!-- ----------------------------- PROFIL ----------------------------- -->
       <section id="tab-profile" class="tab">
-        <div id="profileRoot"></div>
+        <div class="wrap page-wrap">
+          <p class="eyebrow">Profil</p>
+          <h2 class="display page-title">Shaxsiy kabinet</h2>
+          <p class="page-sub">Reyting, e'lonlar va PRO holatingiz bir joyda.</p>
+          <div id="profileRoot" class="profile-root"></div>
+        </div>
       </section>
     </main>
 
-    <nav class="tabbar">
-      <button data-tab="feed" class="active" aria-label="Lenta">
-        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 10.5 12 3l9 7.5"/><path d="M5 9.5V21h14V9.5"/><path d="M10 21v-6h4v6"/></svg>
-        <span>Lenta</span>
-      </button>
-      <button data-tab="new" aria-label="E'lon">
-        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><path d="M12 8v8M8 12h8"/></svg>
-        <span>E'lon</span>
-      </button>
-      <button data-tab="my" aria-label="Mening">
-        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="5" y="4" width="14" height="17" rx="3"/><path d="M9 4V3h6v1"/><path d="M9 10h6M9 14h4"/></svg>
-        <span>Mening</span>
-      </button>
-      <button data-tab="profile" aria-label="Profil">
-        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="8" r="4"/><path d="M4 21c1.5-4 4.5-6 8-6s6.5 2 8 6"/></svg>
-        <span>Profil</span>
-      </button>
+    <nav class="mobile-nav tabbar" aria-label="Asosiy navigatsiya">
+      <div class="mobile-nav-inner">
+        <button type="button" data-tab="feed" class="active" aria-label="Lenta">
+          <span class="nav-ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect width="7" height="7" x="3" y="3" rx="1"/><rect width="7" height="7" x="14" y="3" rx="1"/><rect width="7" height="7" x="14" y="14" rx="1"/><rect width="7" height="7" x="3" y="14" rx="1"/></svg></span>
+          <span>Lenta</span>
+        </button>
+        <button type="button" data-tab="new" aria-label="E'lon berish">
+          <span class="nav-ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="10"/><path d="M8 12h8"/><path d="M12 8v8"/></svg></span>
+          <span>E'lon</span>
+        </button>
+        <button type="button" data-tab="my" aria-label="Mening ishlarim">
+          <span class="nav-ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m3 17 2 2 4-4"/><path d="m3 7 2 2 4-4"/><path d="M13 6h8"/><path d="M13 12h8"/><path d="M13 18h8"/></svg></span>
+          <span>Ishlarim</span>
+        </button>
+        <button type="button" data-tab="profile" aria-label="Profil">
+          <span class="nav-ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="8" r="5"/><path d="M20 21a8 8 0 0 0-16 0"/></svg></span>
+          <span>Profil</span>
+        </button>
+      </div>
     </nav>
   </div>
 
+  <!-- ============================== SHEET ============================== -->
   <div id="sheetRoot" class="sheet-root">
     <div class="sheet-backdrop" id="sheetBackdrop"></div>
-    <div class="sheet">
+    <div class="sheet" role="dialog" aria-modal="true">
       <div class="sheet-grab"></div>
       <button class="sheet-close" id="sheetClose" aria-label="Yopish">✕</button>
       <div id="sheetBody" class="sheet-body"></div>
     </div>
   </div>
 
-  <div id="toast" class="toast"></div>
+  <div id="toast" class="toast" role="status"></div>
   <script src="app.js"></script>
 </body>
 </html>
